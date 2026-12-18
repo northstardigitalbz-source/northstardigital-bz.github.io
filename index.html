@@ -449,17 +449,21 @@
   <script>
     var IG = "https://www.instagram.com/northstardigital.bz/";
     var MAIL = "northstardigital.bz@gmail.com";
-    // Desktop opens Gmail compose; phones try the installed Gmail app.
+    var PHONE_EMAIL_APP = /Android|iPhone|iPod|IEMobile|Opera Mini/i.test(navigator.userAgent);
+    function gmailComposeUrl(to, subject, body) {
+      if (PHONE_EMAIL_APP) {
+        return "googlegmail://co?to=" + encodeURIComponent(to) +
+          "&subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+      }
+      return "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(to) +
+        "&su=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    }
     (function () {
-      var isPhone = /Android|iPhone|iPod|IEMobile|Opera Mini/i.test(navigator.userAgent);
-      if (!isPhone) return;
+      if (!PHONE_EMAIL_APP) return;
       document.querySelectorAll('a[href*="mail.google.com/mail/"]').forEach(function (link) {
         var url = new URL(link.href);
-        var to = url.searchParams.get("to") || MAIL;
-        var subject = url.searchParams.get("su") || "";
-        var body = url.searchParams.get("body") || "";
-        link.href = "googlegmail://co?to=" + encodeURIComponent(to) +
-          "&subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+        link.href = gmailComposeUrl(url.searchParams.get("to") || MAIL,
+          url.searchParams.get("su") || "", url.searchParams.get("body") || "");
         link.removeAttribute("target");
         link.removeAttribute("rel");
       });
@@ -530,8 +534,9 @@
       h += '</div></section>';
       var subj = encodeURIComponent("NorthStar Digital: " + v.title);
       var body = encodeURIComponent("Hi NorthStar Digital,\n\nI'd like to book: " + v.title + "\nDetails: ");
+      var emailUrl = gmailComposeUrl(MAIL, "NorthStar Digital: " + v.title, "Hi NorthStar Digital,\n\nI'd like to book: " + v.title + "\nDetails: ");
       h += '<div class="svc-actions"><a class="btn-ig" href="' + IG + '" target="_blank" rel="noopener noreferrer">Book on Instagram</a>' +
-           '<a class="btn-mail" href="https://mail.google.com/mail/?view=cm&fs=1&to=' + MAIL + '&su=' + subj + '&body=' + body + '" target="_blank" rel="noopener noreferrer">Open email app</a></div>';
+           '<a class="btn-mail" href="' + emailUrl + '" ' + (PHONE_EMAIL_APP ? '' : 'target="_blank" rel="noopener noreferrer"') + '>Open email app</a></div>';
       document.getElementById("svc-body").innerHTML = h;
       document.body.classList.add("lock");
       dlg.showModal(); dlg.scrollTop = 0;
