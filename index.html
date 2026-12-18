@@ -4,7 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NorthStar Digital | Cozy Tech and Design Studio in Belize</title>
-  <meta name="description" content="Flat-rate QR cards, PDFs, photo cutouts, promo flyers, invites and certificates for Belizean creators and small businesses. Book on Instagram." />
+  <meta name="description" content="NorthStar Digital is a cozy design studio in Belmopan, Belize. Get affordable QR cards, clean PDFs, product photo cutouts, promo flyers, digital invitations and certificates." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="NorthStar Digital | Design Studio in Belize" />
+  <meta property="og:description" content="Affordable, share-ready design for Belizean creators and small businesses. Explore services, samples and flat rates." />
+  <meta property="og:image" content="northstar-logo-light.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="NorthStar Digital | Design Studio in Belize" />
+  <meta name="twitter:description" content="Affordable, share-ready design for Belizean creators and small businesses." />
   <meta name="theme-color" content="#0F1830" />
   <link rel="icon" type="image/png" href="favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -24,6 +31,8 @@
     img { max-width: 100%; }
     a:focus-visible, button:focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; }
     .container { max-width: 1180px; margin: 0 auto; padding: 0 1.5rem; }
+    .skip-link { position: absolute; left: 1rem; top: -5rem; z-index: 100; padding: 0.75rem 1rem; background: var(--amber); color: var(--navy-deep); border-radius: 0.5rem; font-weight: 700; }
+    .skip-link:focus { top: 1rem; }
 
     /* Buttons */
     .btn-ig, .btn-mail, .btn-nav, .card-btn {
@@ -42,6 +51,8 @@
     .brand { display: flex; align-items: center; gap: 0.85rem; text-decoration: none; margin-right: auto; }
     .brand-icon { width: 48px; height: 48px; display: block; }
     .brand-name { height: 28px; width: auto; display: block; }
+    .brand-logo { display: block; width: 190px; height: auto; }
+    .nav-toggle { display: none; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--navy); padding: 0.65rem 1rem; font: inherit; font-weight: 700; cursor: pointer; }
     .nav-links { display: flex; gap: 2rem; font-weight: 600; font-size: 0.97rem; }
     .nav-links a { color: var(--ink); text-decoration: none; padding: 0.25rem 0; border-bottom: 2px solid transparent; }
     .nav-links a:hover { border-bottom-color: var(--amber); }
@@ -161,13 +172,18 @@
       .card:nth-child(5) { grid-column: 1 / -1; width: calc(50% - 0.875rem); justify-self: center; }
       .hub { grid-template-columns: 1fr; padding: 2.5rem; gap: 2.5rem; }
     }
-    @media (max-width: 860px) { .nav-links { display: none; } }
+    @media (max-width: 860px) {
+      .nav-inner { position: relative; flex-wrap: wrap; }
+      .nav-toggle { display: inline-flex; align-items: center; justify-content: center; }
+      .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; padding: 1rem 1.25rem 1.25rem; background: var(--cream); border-bottom: 1px solid var(--line); box-shadow: 0 12px 20px rgba(15,24,48,0.12); flex-direction: column; gap: 0.85rem; }
+      .nav-links.open { display: flex; }
+    }
     @media (max-width: 680px) {
       body { font-size: 1rem; }
       .section { padding: 4rem 0; }
       .nav-inner { gap: 1rem; padding: 0.7rem 1.1rem; }
-      .brand { gap: 0.6rem; } .brand-icon { width: 40px; height: 40px; } .brand-name { height: 17px; }
-      .btn-nav { padding: 0.7rem 1.1rem; }
+      .brand { gap: 0.6rem; } .brand-logo { width: 145px; }
+      .btn-nav { padding: 0.7rem 1.1rem; font-size: 0.85rem; }
       .grid { grid-template-columns: 1fr; }
       .card:nth-child(5) { grid-column: span 1; width: auto; }
       .steps { grid-template-columns: 1fr; gap: 2rem; }
@@ -180,13 +196,14 @@
   </style>
 </head>
 <body>
-  <nav class="nav">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <nav class="nav" aria-label="Main navigation">
     <div class="nav-inner">
       <a class="brand" href="#top" aria-label="NorthStar Digital, home">
-        <img class="brand-icon" src="brand-icon-navy.png" alt="" width="48" height="48" />
-        <img class="brand-name" src="brand-name-navy.png" alt="NorthStar Digital" width="286" height="28" />
+        <img class="brand-logo" src="northstar-logo-light.png" alt="NorthStar Digital" width="900" height="343" />
       </a>
-      <div class="nav-links">
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-links">Menu</button>
+      <div class="nav-links" id="primary-links">
         <a href="#work">Services</a>
         <a href="#how">How it works</a>
         <a href="#contact">Contact</a>
@@ -195,6 +212,7 @@
     </div>
   </nav>
 
+  <main id="main-content">
   <header class="hero" id="top">
     <svg class="hero-bg" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <defs>
@@ -377,8 +395,7 @@
         <div class="hub">
           <div>
             <div class="hub-brand">
-              <img class="brand-icon" src="brand-icon-cream.png" alt="" width="54" height="54" />
-              <img class="brand-name" src="brand-name-cream.png" alt="NorthStar Digital" width="276" height="27" />
+              <img class="brand-logo" src="northstar-logo-dark.png" alt="NorthStar Digital" width="900" height="343" />
             </div>
             <h2>Ready to book your design?</h2>
             <p>Send us a message on Instagram at <strong>@northstardigital.bz</strong> for the fastest reply. No Instagram? The Gmail button opens a ready-to-send message to <strong>northstardigital.bz@gmail.com</strong>.</p>
@@ -400,8 +417,7 @@
   <footer>
     <div class="container foot">
       <a class="brand" href="#top" aria-label="NorthStar Digital, back to top">
-        <img class="brand-icon" src="brand-icon-navy.png" alt="" width="40" height="40" />
-        <img class="brand-name" src="brand-name-navy.png" alt="NorthStar Digital" width="224" height="22" />
+        <img class="brand-logo" src="northstar-logo-light.png" alt="NorthStar Digital" width="900" height="343" />
       </a>
       <p class="foot-info">
         Belmopan, Belize<br />
@@ -417,6 +433,7 @@
       </aside>
     </div>
   </footer>
+  </main>
 
   <dialog class="svc" id="svc" aria-labelledby="svc-title">
     <div class="svc-head">
@@ -503,8 +520,33 @@
       dlg.showModal(); dlg.scrollTop = 0;
     }
 
+    var navToggle = document.querySelector(".nav-toggle");
+    var navLinks = document.getElementById("primary-links");
+    navToggle.addEventListener("click", function () {
+      var expanded = navToggle.getAttribute("aria-expanded") === "true";
+      navToggle.setAttribute("aria-expanded", String(!expanded));
+      navLinks.classList.toggle("open", !expanded);
+    });
+    navLinks.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        navToggle.setAttribute("aria-expanded", "false");
+        navLinks.classList.remove("open");
+      });
+    });
+
     document.querySelectorAll(".card").forEach(function (c) {
+      c.setAttribute("tabindex", "0");
+      c.setAttribute("role", "button");
+      c.setAttribute("aria-haspopup", "dialog");
+      c.setAttribute("aria-controls", "svc");
       c.addEventListener("click", function () { openService(c.getAttribute("data-service")); });
+      c.addEventListener("keydown", function (e) {
+        if (e.target !== c) return;
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openService(c.getAttribute("data-service"));
+        }
+      });
     });
     document.getElementById("svc-close").addEventListener("click", function () { dlg.close(); });
     dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
