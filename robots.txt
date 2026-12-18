@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://northstardigitalbz-source.github.io/northstardigital-bz.github.io/sitemap.xml
