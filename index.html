@@ -30,6 +30,7 @@
     "priceRange": "BZ$15-BZ$35"
   }
   </script>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="icon" type="image/png" href="favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -144,6 +145,14 @@
     .note h3 { font-size: 1.05rem; color: var(--navy); }
     .note p { color: var(--ink); font-size: 0.98rem; max-width: 80ch; }
     .note strong { color: var(--navy); }
+    .faq-band { background: var(--sand); }
+    .faq-list { display:grid; gap:.85rem; max-width:900px; }
+    .faq-item { background:#fff; border:1px solid var(--line); border-radius:16px; padding:0 1.25rem; }
+    .faq-item summary { cursor:pointer; list-style:none; position:relative; padding:1.15rem 2.25rem 1.15rem 0; color:var(--navy); font-weight:700; }
+    .faq-item summary::-webkit-details-marker { display:none; }
+    .faq-item summary::after { content:"+"; position:absolute; right:.15rem; top:50%; transform:translateY(-50%); color:var(--amber-ink); font-size:1.5rem; font-weight:500; }
+    .faq-item[open] summary::after { content:"−"; }
+    .faq-item p { color:var(--muted); padding:0 0 1.2rem; max-width:78ch; }
     .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; }
     .about-card { background:#fff; border:1px solid var(--line); border-radius:22px; padding:1.8rem; }
     .about-card h3 { color:var(--navy); font-size:1.15rem; margin-bottom:.65rem; }
@@ -232,6 +241,7 @@
         <a href="#work">Services</a>
         <a href="#how">How it works</a>
         <a href="#about">About</a>
+        <a href="#faq">Q&A</a>
         <a href="#contact">Contact</a>
       </div>
       <a class="btn-nav" href="https://www.instagram.com/northstardigital.bz/" target="_blank" rel="noopener noreferrer">Book a design</a>
@@ -417,6 +427,25 @@
         <p class="availability">Available: 2:30 PM – 9:30 PM (Belize time)</p>
       </div>
     </section>
+    <section class="section faq-band" id="faq">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Questions? We have answers.</h2>
+          <p class="sec-sub">A few helpful details before you book your custom design.</p>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item"><summary>How long will my design take?</summary><p>Turnaround depends on the type and details of your project. We will discuss the expected timeframe with you and confirm it before any work begins.</p></details>
+          <details class="faq-item"><summary>Can I ask for changes?</summary><p>Yes. You will have a chance to review the design and discuss any adjustments before it is finalized. The details of the project and any requested changes will be agreed on during the process.</p></details>
+          <details class="faq-item"><summary>What files will I receive?</summary><p>You will receive the finished digital design files. The exact file type or format depends on the service and what you need, so we will confirm the deliverables before starting.</p></details>
+          <details class="faq-item"><summary>Do I need to provide my own text, photos, or logo?</summary><p>If your project needs specific wording, photos, a logo, or other materials, please have them ready to share through Instagram or Gmail. We do not have a file-upload form on the website.</p></details>
+          <details class="faq-item"><summary>When do I pay?</summary><p>We confirm the project details, price, and timeframe first. After you review and approve the design, payment is made through DigiWallet before the finished files are delivered.</p></details>
+          <details class="faq-item"><summary>What payment method do you accept?</summary><p>At this time, NorthStar Digital accepts DigiWallet payments only.</p></details>
+          <details class="faq-item"><summary>Are the designs in the portfolio previous client projects?</summary><p>The portfolio displays design samples created by NorthStar Digital to show the style and type of work available. They are examples of our own work, not customer testimonials.</p></details>
+          <details class="faq-item"><summary>Who can place an order?</summary><p>NorthStar Digital creates custom designs for local individuals, creators, and businesses in Belize. If you have an idea or a project in mind, message us and we can discuss it.</p></details>
+        </div>
+      </div>
+    </section>
+
     <section class="section" id="about">
       <div class="container">
         <div class="sec-head">
