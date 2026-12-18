@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NorthStar Digital | Cozy Tech and Design Studio in Belize</title>
-  <meta name="description" content="NorthStar Digital is a cozy design studio in Belmopan, Belize. Get affordable QR cards, clean PDFs, product photo cutouts, promo flyers, digital invitations and certificates." />
+  <meta name="description" content="NorthStar Digital creates custom designs for local people, creators and businesses in Belize. Explore QR cards, PDFs, product photo cleanup, flyers, invitations and certificates." />
   <link rel="canonical" href="https://northstardigitalbz-source.github.io/northstardigital-bz.github.io/" />
   <meta property="og:url" content="https://northstardigitalbz-source.github.io/northstardigital-bz.github.io/" />
   <meta property="og:type" content="website" />
@@ -16,6 +16,20 @@
   <meta name="twitter:description" content="Affordable, share-ready design for Belizean creators and small businesses." />
   <meta name="theme-color" content="#0F1830" />
   <meta name="robots" content="index, follow" />
+  <link rel="sitemap" type="application/xml" href="sitemap.xml" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "NorthStar Digital",
+    "description": "Custom design services for local people, creators and businesses in Belize, helping customers save time with ready-to-use design projects.",
+    "url": "https://northstardigitalbz-source.github.io/northstardigital-bz.github.io/",
+    "email": "northstardigital.bz@gmail.com",
+    "areaServed": {"@type": "Country", "name": "Belize"},
+    "sameAs": ["https://www.instagram.com/northstardigital.bz/"],
+    "priceRange": "BZ$15-BZ$35"
+  }
+  </script>
   <link rel="icon" type="image/png" href="favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -107,7 +121,7 @@
 
     /* How it works */
     .steps-band { background: var(--sand); }
-    .steps { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; counter-reset: step; }
+    .steps { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; counter-reset: step; }
     .steps li { counter-increment: step; }
     .steps li::before { content: counter(step); display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--navy); color: #fff; font-family: "Sora", sans-serif; font-weight: 700; margin-bottom: 1.1rem; }
     .steps h3 { font-size: 1.15rem; color: var(--navy); margin-bottom: 0.45rem; }
@@ -181,6 +195,7 @@
       .card, .card:nth-child(4) { grid-column: span 1; }
       .card:nth-child(5) { grid-column: 1 / -1; width: calc(50% - 0.875rem); justify-self: center; }
       .hub { grid-template-columns: 1fr; padding: 2.5rem; gap: 2.5rem; }
+      .steps { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 860px) {
       .nav-inner { position: relative; flex-wrap: wrap; }
