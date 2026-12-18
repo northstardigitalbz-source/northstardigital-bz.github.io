@@ -15,6 +15,7 @@
   <meta name="twitter:title" content="NorthStar Digital | Design Studio in Belize" />
   <meta name="twitter:description" content="Affordable, share-ready design for Belizean creators and small businesses." />
   <meta name="theme-color" content="#0F1830" />
+  <meta name="robots" content="index, follow" />
   <link rel="icon" type="image/png" href="favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -129,6 +130,13 @@
     .note h3 { font-size: 1.05rem; color: var(--navy); }
     .note p { color: var(--ink); font-size: 0.98rem; max-width: 80ch; }
     .note strong { color: var(--navy); }
+    .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; }
+    .about-card { background:#fff; border:1px solid var(--line); border-radius:22px; padding:1.8rem; }
+    .about-card h3 { color:var(--navy); font-size:1.15rem; margin-bottom:.65rem; }
+    .about-card p { color:var(--muted); }
+    .availability { display:inline-flex; margin-top:1rem; padding:.45rem .85rem; border-radius:999px; background:var(--amber-soft); color:var(--amber-ink); font-weight:700; font-size:.92rem; }
+    .mobile-book { display:none; }
+    @media (max-width:680px) { .about-grid { grid-template-columns:1fr; } .mobile-book { display:inline-flex; position:fixed; z-index:25; right:1rem; bottom:1rem; box-shadow:0 8px 24px rgba(15,24,48,.25); } }
     .foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.5rem; }
     .foot .brand-icon { width: 40px; height: 40px; } .foot .brand-name { height: 22px; }
     .foot-info { color: var(--muted); font-size: 0.97rem; text-align: right; }
@@ -208,6 +216,7 @@
       <div class="nav-links" id="primary-links">
         <a href="#work">Services</a>
         <a href="#how">How it works</a>
+        <a href="#about">About</a>
         <a href="#contact">Contact</a>
       </div>
       <a class="btn-nav" href="https://www.instagram.com/northstardigital.bz/" target="_blank" rel="noopener noreferrer">Book a design</a>
@@ -381,14 +390,28 @@
     <section class="section steps-band" id="how">
       <div class="container">
         <div class="sec-head">
-          <h2>How it works</h2>
-          <p class="sec-sub">Three simple steps from idea to finished files.</p>
+          <h2>A simple process, from start to finish</h2>
+          <p class="sec-sub">We handle the design work so you can spend more time running your business, serving customers, or enjoying your day.</p>
         </div>
         <ol class="steps">
-          <li><h3>Message us</h3><p>Tell us what you need on Instagram, or send an email on Gmail.</p></li>
-          <li><h3>We design it</h3><p>We create your design and share it with you to review.</p></li>
-          <li><h3>Pay and receive</h3><p>Pay with DigiWallet and get your export-ready files.</p></li>
+          <li><h3>1. Tell us what you need</h3><p>Message us on Instagram or Gmail. Tell us which service you want, what the design is for, and any important details, text, colours or style ideas.</p></li>
+          <li><h3>2. Confirm the project</h3><p>We’ll discuss your requirements, confirm the price and agree on the expected delivery timeframe before work begins.</p></li>
+          <li><h3>3. Review the design</h3><p>We create your design and share it for you to review. Let us know if anything needs adjusting.</p></li>
+          <li><h3>4. Pay and receive</h3><p>Once the design is approved, complete payment through DigiWallet. We’ll then provide your finished, ready-to-use files.</p></li>
         </ol>
+        <p class="availability">Available: 2:30 PM – 9:30 PM (Belize time)</p>
+      </div>
+    </section>
+    <section class="section" id="about">
+      <div class="container">
+        <div class="sec-head">
+          <h2>About NorthStar Digital</h2>
+          <p class="sec-sub">Thoughtful custom design that gives you more time for what matters.</p>
+        </div>
+        <div class="about-grid">
+          <article class="about-card"><h3>Designed around your time</h3><p>NorthStar Digital specializes in custom design for local people, creators and businesses. We know your time is valuable. Instead of spending hours putting materials together, you can share your needs with us while we work on creating a polished project for you.</p></article>
+          <article class="about-card"><h3>A small, student-led studio</h3><p>NorthStar Digital is run by a young student with a focus on learning, creativity and helping the local community. We aim to make useful, attractive design services accessible to people and businesses in Belize.</p><p class="availability">Working hours: 2:30 PM – 9:30 PM (Belize time)</p></article>
+        </div>
       </div>
     </section>
 
@@ -429,9 +452,9 @@
       </p>
     </div>
     <div class="container">
-      <aside class="note" aria-label="About this business">
-        <h3>A note about this business</h3>
-        <p>NorthStar Digital is managed by a young student entrepreneur who is learning and gaining real-world experience. This is <strong>not a professional company</strong>. Please be kind and respectful when you place an order. <strong>No refunds.</strong> All sales are final.</p>
+      <aside class="note" aria-label="Important ordering information">
+        <h3>Before placing an order</h3>
+        <p>NorthStar Digital is a small, student-led design studio. Please provide clear project details so we can confirm the scope, price and expected timeframe before starting. <strong>All sales are final; refunds are not available.</strong></p>
       </aside>
     </div>
   </footer>
@@ -450,10 +473,7 @@
     var IG = "https://www.instagram.com/northstardigital.bz/";
     var IG_DM = "https://ig.me/m/northstardigital.bz";
     var PHONE_IG = /Android|iPhone|iPod|IEMobile|Opera Mini/i.test(navigator.userAgent);
-    function instagramMessageUrl(message) {
-      // Best-effort text prefill; Instagram does not officially guarantee ?text= support.
-      return IG_DM + "?text=" + encodeURIComponent(message);
-    }
+    function instagramMessageUrl() { return IG_DM; }
     var MAIL = "northstardigital.bz@gmail.com";
     var PHONE_EMAIL_APP = /Android|iPhone|iPod|IEMobile|Opera Mini/i.test(navigator.userAgent);
     function gmailComposeUrl(to, subject, body) {
@@ -549,7 +569,7 @@
       var subj = encodeURIComponent("NorthStar Digital: " + v.title);
       var body = encodeURIComponent("Hi NorthStar Digital,\n\nI'd like to book: " + v.title + "\nDetails: ");
       var emailUrl = gmailComposeUrl(MAIL, "NorthStar Digital: " + v.title, "Hi NorthStar Digital,\n\nI'd like to book: " + v.title + "\nDetails: ");
-      h += '<div class="svc-actions"><a class="btn-ig" href="' + (PHONE_IG ? instagramMessageUrl("Hi NorthStar Digital! I'm interested in your " + v.title + ". Could you please tell me how to get started?") : IG) + '" ' + (PHONE_IG ? '' : 'target="_blank" rel="noopener noreferrer"') + '>Book on Instagram</a>' +
+      h += '<div class="svc-actions"><a class="btn-ig" href="' + (PHONE_IG ? instagramMessageUrl() : IG) + '" ' + (PHONE_IG ? '' : 'target="_blank" rel="noopener noreferrer"') + '>Book on Instagram</a>' +
            '<a class="btn-mail" href="' + emailUrl + '" ' + (PHONE_EMAIL_APP ? '' : 'target="_blank" rel="noopener noreferrer"') + '>Open email app</a></div>';
       document.getElementById("svc-body").innerHTML = h;
       document.body.classList.add("lock");
@@ -588,5 +608,6 @@
     dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
     dlg.addEventListener("close", function () { document.body.classList.remove("lock"); });
   </script>
+<a class="btn-ig mobile-book" href="https://ig.me/m/northstardigital.bz" aria-label="Book a design on Instagram">Book a design</a>
 </body>
 </html>
