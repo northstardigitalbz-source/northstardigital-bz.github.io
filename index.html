@@ -254,7 +254,7 @@
         <p>QR cards, clean PDFs, photo cutouts, promo flyers, invites and certificates. Simple flat rates and files that are ready to share.</p>
         <div class="hero-actions">
           <a class="btn-ig" href="https://www.instagram.com/northstardigital.bz/" target="_blank" rel="noopener noreferrer">Book on Instagram</a>
-          <a class="btn-mail" href="mailto:northstardigital.bz@gmail.com?subject=NorthStar%20Digital%20Design%20Request&body=Hi%20NorthStar%20Digital%2C%0A%0AI%27d%20like%20to%20book%20a%20design.%0A%0AService%3A%20%0ADetails%3A%20" target="_blank" rel="noopener noreferrer">Open email app</a>
+          <a class="btn-mail" href="https://mail.google.com/mail/?view=cm&fs=1&to=northstardigital.bz@gmail.com&su=NorthStar%20Digital%20Design%20Request&body=Hi%20NorthStar%20Digital%2C%0A%0AI%27d%20like%20to%20book%20a%20design.%0A%0AService%3A%20%0ADetails%3A%20" target="_blank" rel="noopener noreferrer">Open email app</a>
         </div>
         <ul class="facts">
           <li>Flat rates from BZ$15 to BZ$35</li>
@@ -403,7 +403,7 @@
             <p>Send us a message on Instagram at <strong>@northstardigital.bz</strong> for the fastest reply. No Instagram? The Gmail button opens a ready-to-send message to <strong>northstardigital.bz@gmail.com</strong>.</p>
             <div class="hub-buttons">
               <a class="btn-ig" href="https://www.instagram.com/northstardigital.bz/" target="_blank" rel="noopener noreferrer">Book on Instagram</a>
-              <a class="btn-mail" href="mailto:northstardigital.bz@gmail.com?subject=NorthStar%20Digital%20Design%20Request&body=Hi%20NorthStar%20Digital%2C%0A%0AI%27d%20like%20to%20book%20a%20design.%0A%0AService%3A%20%0ADetails%3A%20" target="_blank" rel="noopener noreferrer">Open email app</a>
+              <a class="btn-mail" href="https://mail.google.com/mail/?view=cm&fs=1&to=northstardigital.bz@gmail.com&su=NorthStar%20Digital%20Design%20Request&body=Hi%20NorthStar%20Digital%2C%0A%0AI%27d%20like%20to%20book%20a%20design.%0A%0AService%3A%20%0ADetails%3A%20" target="_blank" rel="noopener noreferrer">Open email app</a>
             </div>
           </div>
           <div class="pay">
@@ -424,7 +424,7 @@
       <p class="foot-info">
         Belmopan, Belize<br />
         <a href="https://www.instagram.com/northstardigital.bz/" target="_blank" rel="noopener noreferrer">@northstardigital.bz</a> &nbsp;|&nbsp;
-        <a href="mailto:northstardigital.bz@gmail.com" target="_blank" rel="noopener noreferrer">northstardigital.bz@gmail.com</a><br />
+        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=northstardigital.bz@gmail.com" target="_blank" rel="noopener noreferrer">northstardigital.bz@gmail.com</a><br />
         Payment: DigiWallet only
       </p>
     </div>
@@ -449,6 +449,21 @@
   <script>
     var IG = "https://www.instagram.com/northstardigital.bz/";
     var MAIL = "northstardigital.bz@gmail.com";
+    // Desktop opens Gmail compose; phones try the installed Gmail app.
+    (function () {
+      var isPhone = /Android|iPhone|iPod|IEMobile|Opera Mini/i.test(navigator.userAgent);
+      if (!isPhone) return;
+      document.querySelectorAll('a[href*="mail.google.com/mail/"]').forEach(function (link) {
+        var url = new URL(link.href);
+        var to = url.searchParams.get("to") || MAIL;
+        var subject = url.searchParams.get("su") || "";
+        var body = url.searchParams.get("body") || "";
+        link.href = "googlegmail://co?to=" + encodeURIComponent(to) +
+          "&subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+        link.removeAttribute("target");
+        link.removeAttribute("rel");
+      });
+    })();
     var SERVICES = {
       qr: {
         title: "Custom QR code cards", price: "BZ$15 / $20 / $25",
@@ -516,7 +531,7 @@
       var subj = encodeURIComponent("NorthStar Digital: " + v.title);
       var body = encodeURIComponent("Hi NorthStar Digital,\n\nI'd like to book: " + v.title + "\nDetails: ");
       h += '<div class="svc-actions"><a class="btn-ig" href="' + IG + '" target="_blank" rel="noopener noreferrer">Book on Instagram</a>' +
-           '<a class="btn-mail" href="mailto:' + MAIL + '?subject=' + subj + '&body=' + body + '" target="_blank" rel="noopener noreferrer">Open email app</a></div>';
+           '<a class="btn-mail" href="https://mail.google.com/mail/?view=cm&fs=1&to=' + MAIL + '&su=' + subj + '&body=' + body + '" target="_blank" rel="noopener noreferrer">Open email app</a></div>';
       document.getElementById("svc-body").innerHTML = h;
       document.body.classList.add("lock");
       dlg.showModal(); dlg.scrollTop = 0;
