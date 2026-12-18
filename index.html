@@ -3,22 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NorthStar Digital — Belmopan, Belize</title>
+  <title>NorthStar Digital — Cozy Tech &amp; Design Studio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --navy: #1B2A4A;
-      --navy-deep: #111B31;
-      --slate-blue: #4B6587;
+      --navy-deep: #0E1729;
+      --navy-panel: #15223B;
+      --cyan-soft: #7CC6FE;
       --greige: #E6E1D8;
-      --greige-soft: #F3EFE8;
+      --greige-soft: #F4F1EB;
       --paper: #FAF8F5;
-      --ink: #1B2432;
-      --muted: #5E6878;
-      --line: #DFD8CC;
-      --accent: #C79A6B;
+      --ink: #1A2332;
+      --muted: #5B6678;
+      --line: #DDD6C9;
+      --line-dark: rgba(230, 225, 216, 0.16);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -35,8 +36,8 @@
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(10px);
+      background: rgba(250, 248, 245, 0.9);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--line);
     }
     .nav-inner {
@@ -48,7 +49,7 @@
       align-items: center;
       gap: 1rem;
     }
-    .nav-links { display: flex; gap: 1.25rem; font-size: 0.92rem; font-weight: 500; }
+    .nav-links { display: flex; gap: 1.35rem; font-size: 0.92rem; font-weight: 500; }
     .nav-links a { color: var(--ink); text-decoration: none; }
     .nav-links a:hover { color: var(--navy); }
     .brand {
@@ -56,25 +57,24 @@
       text-decoration: none;
       color: var(--navy);
       font-family: "Fraunces", Georgia, serif;
-      font-size: 1.35rem;
+      font-size: 1.32rem;
       font-weight: 700;
-      letter-spacing: -0.01em;
     }
     .brand small {
       display: block;
       font-family: "Plus Jakarta Sans", sans-serif;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 600;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--muted);
     }
-    .nav-cta { display: flex; justify-content: flex-end; gap: 0.6rem; align-items: center; }
+    .nav-cta { display: flex; justify-content: flex-end; }
     .btn-pill {
       background: var(--navy);
       color: #fff;
       text-decoration: none;
-      padding: 0.55rem 1.15rem;
+      padding: 0.58rem 1.2rem;
       border-radius: 999px;
       font-size: 0.88rem;
       font-weight: 600;
@@ -82,92 +82,148 @@
     }
     .btn-pill:hover { background: var(--navy-deep); transform: translateY(-1px); }
 
-    /* Illustrated Hero */
+    /* Cozy Tech Hero */
     .hero {
       position: relative;
-      background: linear-gradient(180deg, #DCE4EE 0%, #EFE8DC 58%, var(--greige) 100%);
+      background:
+        radial-gradient(circle at 82% 22%, rgba(124, 198, 254, 0.22), transparent 42%),
+        radial-gradient(circle at 18% 80%, rgba(230, 225, 216, 0.16), transparent 45%),
+        linear-gradient(160deg, var(--navy-deep) 0%, var(--navy) 65%, #243860 100%);
+      color: var(--greige);
       overflow: hidden;
       border-bottom: 1px solid var(--line);
     }
-    .hero-copy {
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(230, 225, 216, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(230, 225, 216, 0.06) 1px, transparent 1px);
+      background-size: 36px 36px;
+      pointer-events: none;
+    }
+    .hero-grid {
       position: relative;
       z-index: 2;
-      max-width: 820px;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 3.5rem 1.5rem 1.25rem;
-      text-align: center;
+      padding: 4rem 1.5rem;
+      display: grid;
+      grid-template-columns: 1.25fr 0.9fr;
+      gap: 2.25rem;
+      align-items: center;
     }
     .kicker {
-      display: inline-block;
-      background: rgba(255, 255, 255, 0.78);
-      border: 1px solid var(--line);
-      color: var(--navy);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--line-dark);
+      color: var(--cyan-soft);
       font-size: 0.78rem;
       font-weight: 700;
       letter-spacing: 0.12em;
       text-transform: uppercase;
       padding: 0.35rem 0.85rem;
       border-radius: 999px;
-      margin-bottom: 0.9rem;
+      margin-bottom: 1rem;
     }
     h1 {
       font-family: "Fraunces", Georgia, serif;
-      font-size: clamp(2.1rem, 4.8vw, 3.35rem);
+      font-size: clamp(2.1rem, 4.6vw, 3.25rem);
       line-height: 1.12;
-      color: var(--navy);
-      margin-bottom: 0.85rem;
+      color: #fff;
+      margin-bottom: 0.95rem;
     }
-    .hero-copy p {
-      color: var(--ink);
-      font-size: 1.05rem;
-      max-width: 58ch;
-      margin: 0 auto 1.4rem;
+    .hero p {
+      color: #DCE3EE;
+      font-size: 1.04rem;
+      max-width: 54ch;
+      margin-bottom: 1.5rem;
     }
-    .hero-badges {
+    .hero-actions {
       display: flex;
-      justify-content: center;
       flex-wrap: wrap;
-      gap: 0.6rem;
+      gap: 0.75rem;
+      margin-bottom: 1.35rem;
     }
-    .badge {
-      background: #fff;
-      border: 1px solid var(--line);
-      color: var(--navy);
-      padding: 0.42rem 0.9rem;
+    .btn-ig {
+      background: var(--greige);
+      color: var(--navy-deep);
+      text-decoration: none;
+      font-weight: 700;
+      padding: 0.78rem 1.35rem;
       border-radius: 999px;
-      font-size: 0.86rem;
-      font-weight: 600;
+      font-size: 0.94rem;
     }
-    .hero-art {
-      display: block;
-      width: 100%;
-      max-height: 290px;
-      object-fit: cover;
-      margin-top: 0.5rem;
+    .btn-mail {
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      border: 1px solid rgba(230, 225, 216, 0.35);
+      text-decoration: none;
+      font-weight: 600;
+      padding: 0.78rem 1.35rem;
+      border-radius: 999px;
+      font-size: 0.94rem;
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+    .chip {
+      background: rgba(14, 23, 41, 0.55);
+      border: 1px solid var(--line-dark);
+      color: var(--greige);
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 500;
     }
 
-    /* Sections */
-    .wrap { max-width: 1120px; margin: 0 auto; padding: 3.5rem 1.5rem; }
-    .sec-head {
+    /* Cozy Studio Console Card */
+    .console {
+      background: rgba(14, 23, 41, 0.72);
+      border: 1px solid var(--line-dark);
+      border-radius: 20px;
+      padding: 1.25rem;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.25);
+    }
+    .console-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: #B8C5D8;
+      margin-bottom: 0.9rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .dots { display: flex; gap: 0.35rem; }
+    .dots span { width: 9px; height: 9px; border-radius: 50%; background: rgba(230, 225, 216, 0.35); }
+    .console-svg { width: 100%; height: auto; display: block; border-radius: 12px; }
+    .console-foot {
+      margin-top: 0.9rem;
       display: flex;
       justify-content: space-between;
-      align-items: flex-end;
-      flex-wrap: wrap;
-      gap: 1rem;
-      margin-bottom: 1.75rem;
+      font-size: 0.84rem;
+      color: var(--greige);
     }
+
+    /* Portfolio */
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 3.5rem 1.5rem; }
+    .sec-head { margin-bottom: 1.75rem; }
     h2 {
       font-family: "Fraunces", Georgia, serif;
       font-size: clamp(1.6rem, 3vw, 2.2rem);
       color: var(--navy);
     }
-    .sec-sub { color: var(--muted); font-size: 0.96rem; max-width: 46ch; }
+    .sec-sub { color: var(--muted); font-size: 0.96rem; margin-top: 0.25rem; }
 
-    /* Portfolio Grid */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 1.4rem;
+      grid-template-columns: repeat(auto-fit, minmax(295px, 1fr));
+      gap: 1.35rem;
     }
     .card {
       background: #fff;
@@ -176,285 +232,13 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 10px 28px rgba(27, 42, 74, 0.05);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-    .card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 16px 34px rgba(27, 42, 74, 0.1);
+      box-shadow: 0 10px 26px rgba(27, 42, 74, 0.05);
     }
     .thumb {
       aspect-ratio: 4 / 3;
       background: var(--greige-soft);
-      overflow: hidden;
       position: relative;
       border-bottom: 1px solid var(--line);
+      overflow: hidden;
     }
-    .thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .tag {
-      position: absolute;
-      top: 0.75rem;
-      left: 0.75rem;
-      background: rgba(27, 42, 74, 0.88);
-      color: #fff;
-      font-size: 0.74rem;
-      font-weight: 600;
-      padding: 0.25rem 0.65rem;
-      border-radius: 999px;
-    }
-    .card-body { padding: 1.25rem; display: flex; flex-direction: column; gap: 0.55rem; flex: 1; }
-    .card-top { display: flex; justify-content: space-between; gap: 0.75rem; align-items: baseline; }
-    .card-title { font-weight: 700; font-size: 1.08rem; color: var(--navy); }
-    .price {
-      background: var(--greige);
-      color: var(--navy);
-      font-weight: 700;
-      font-size: 0.84rem;
-      padding: 0.24rem 0.6rem;
-      border-radius: 8px;
-      white-space: nowrap;
-    }
-    .card-desc { color: var(--muted); font-size: 0.93rem; }
-    .card-foot {
-      margin-top: auto;
-      padding-top: 0.75rem;
-      border-top: 1px dashed var(--line);
-      font-size: 0.84rem;
-      color: var(--slate-blue);
-      font-weight: 500;
-    }
-
-    /* Order / DigiWallet Strip */
-    .order-card {
-      background: var(--navy);
-      color: var(--paper);
-      border-radius: 22px;
-      padding: 2.25rem;
-      display: grid;
-      grid-template-columns: 1.4fr 1fr;
-      gap: 1.5rem;
-      align-items: center;
-    }
-    .order-card h2 { color: #fff; margin-bottom: 0.5rem; }
-    .order-card p { color: #DCE3EE; }
-    .order-actions { display: flex; flex-direction: column; gap: 0.75rem; align-items: flex-start; }
-    .btn-light {
-      background: var(--greige);
-      color: var(--navy);
-      text-decoration: none;
-      font-weight: 700;
-      padding: 0.8rem 1.35rem;
-      border-radius: 999px;
-      display: inline-block;
-    }
-    .handle-note { font-size: 0.9rem; color: var(--greige); }
-
-    footer {
-      border-top: 1px solid var(--line);
-      padding: 1.75rem 1.5rem;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-    footer a { color: var(--navy); font-weight: 600; text-decoration: none; }
-
-    /* Floating Studio Stamp */
-    .stamp {
-      position: fixed;
-      right: 1.15rem;
-      bottom: 1.15rem;
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      background: var(--navy);
-      color: var(--greige);
-      border: 3px solid #fff;
-      box-shadow: 0 10px 24px rgba(17, 27, 49, 0.25);
-      display: grid;
-      place-items: center;
-      font-family: "Fraunces", serif;
-      font-weight: 700;
-      font-size: 1rem;
-      text-decoration: none;
-      z-index: 30;
-    }
-
-    @media (max-width: 820px) {
-      .nav-inner { grid-template-columns: 1fr auto; }
-      .nav-links { display: none; }
-      .order-card { grid-template-columns: 1fr; }
-    }
-  </style>
-</head>
-<body>
-  <nav class="nav">
-    <div class="nav-inner">
-      <div class="nav-links">
-        <a href="#work">Samples</a>
-        <a href="#order">Pricing &amp; Order</a>
-      </div>
-      <a class="brand" href="#">NorthStar Digital<small>Belmopan · Belize</small></a>
-      <div class="nav-cta">
-        <a class="btn-pill" href="mailto:northstardigital.bz@gmail.com">Book a Design</a>
-      </div>
-    </div>
-  </nav>
-
-  <header class="hero">
-    <div class="hero-copy">
-      <span class="kicker">100% Digital Studio</span>
-      <h1>Cozy, crisp digital design for local businesses</h1>
-      <p>
-        Flat-rate QR cards, clean PDFs, background-removal cutouts, promo flyers,
-        price lists, invites, and certificates—delivered fast and ready to share.
-      </p>
-      <div class="hero-badges">
-        <span class="badge">BZ$15–BZ$35 Flat Rates</span>
-        <span class="badge">DigiWallet Accepted</span>
-        <span class="badge">@northstardigital.bz</span>
-      </div>
-    </div>
-
-    <!-- Illustrated navy & greige studio viaduct banner -->
-    <svg class="hero-art" viewBox="0 0 1440 280" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-      <path fill="#C8D3E0" d="M0,185 Q360,120 720,170 T1440,150 L1440,280 L0,280 Z" />
-      <path fill="#DFD7C8" d="M0,210 Q420,175 860,212 T1440,196 L1440,280 L0,280 Z" />
-      <!-- Studio train cars -->
-      <g transform="translate(220, 108)">
-        <rect x="0" y="20" width="210" height="72" rx="10" fill="#1B2A4A" />
-        <rect x="18" y="34" width="44" height="34" rx="4" fill="#F5EFE4" />
-        <rect x="74" y="34" width="44" height="34" rx="4" fill="#F5EFE4" />
-        <rect x="130" y="34" width="58" height="34" rx="4" fill="#C79A6B" />
-        <rect x="226" y="10" width="260" height="82" rx="12" fill="#2D416B" />
-        <rect x="248" y="28" width="62" height="38" rx="4" fill="#FAF8F5" />
-        <rect x="324" y="28" width="62" height="38" rx="4" fill="#FAF8F5" />
-        <rect x="400" y="28" width="64" height="38" rx="4" fill="#E6E1D8" />
-        <rect x="502" y="24" width="230" height="68" rx="10" fill="#1B2A4A" />
-        <rect x="524" y="40" width="54" height="32" rx="4" fill="#C79A6B" />
-        <rect x="592" y="40" width="54" height="32" rx="4" fill="#FAF8F5" />
-        <rect x="660" y="40" width="52" height="32" rx="4" fill="#FAF8F5" />
-        <rect x="748" y="16" width="240" height="76" rx="12" fill="#8C6D53" />
-        <rect x="772" y="34" width="76" height="36" rx="4" fill="#FAF8F5" />
-        <rect x="864" y="34" width="102" height="36" rx="4" fill="#E6E1D8" />
-      </g>
-      <!-- Viaduct arches -->
-      <path fill="#1B2A4A" opacity="0.16" d="M0,206 H1440 V280 H1360 V236 A36,36 0 0,0 1288,236 V280 H1216 V236 A36,36 0 0,0 1144,236 V280 H1072 V236 A36,36 0 0,0 1000,236 V280 H928 V236 A36,36 0 0,0 856,236 V280 H784 V236 A36,36 0 0,0 712,236 V280 H640 V236 A36,36 0 0,0 568,236 V280 H496 V236 A36,36 0 0,0 424,236 V280 H352 V236 A36,36 0 0,0 280,236 V280 H208 V236 A36,36 0 0,0 136,236 V280 H64 V236 A36,36 0 0,0 0,236 Z" />
-    </svg>
-  </header>
-
-  <main class="wrap" id="work">
-    <div class="sec-head">
-      <div>
-        <h2>Portfolio &amp; Services</h2>
-        <p class="sec-sub">Replace placeholder filenames in <code>assets/</code> with your exports as you publish.</p>
-      </div>
-    </div>
-
-    <div class="grid">
-      <article class="card">
-        <div class="thumb">
-          <span class="tag">3 Tiers</span>
-          <img src="assets/qr-cards-suite.png" alt="Custom QR Code Cards sample" />
-        </div>
-        <div class="card-body">
-          <div class="card-top">
-            <div class="card-title">Custom QR Code Cards</div>
-            <div class="price">BZ$15 / $20 / $25</div>
-          </div>
-          <p class="card-desc">Monochrome essentials, navy-and-greige badge cards, and 4×6&quot; tabletop QR layouts.</p>
-          <div class="card-foot">Digital delivery · Print-ready</div>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="thumb">
-          <span class="tag">Sample</span>
-          <img src="assets/quarterly-ops-review.png" alt="Quarterly Operations Review document preview" />
-        </div>
-        <div class="card-body">
-          <div class="card-top">
-            <div class="card-title">Document Creation &amp; PDFs</div>
-            <div class="price">BZ$15 / page</div>
-          </div>
-          <p class="card-desc">Handwritten notes converted into clean, editable Docs/Word files and crisp PDFs.</p>
-          <div class="card-foot">Includes tables &amp; layout polish</div>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="thumb">
-          <span class="tag">Before / After</span>
-          <img src="assets/iphone-after.png" alt="Product Photo Cleanup cutout preview" />
-        </div>
-        <div class="card-body">
-          <div class="card-top">
-            <div class="card-title">Product Photo Cleanup</div>
-            <div class="price">BZ$15 / 10 photos</div>
-          </div>
-          <p class="card-desc">Background removal, overlay cleanup, and clean transparent PNG cutouts.</p>
-          <div class="card-foot">Batch-ready for listings</div>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="thumb">
-          <span class="tag">Promo Flyer</span>
-          <img src="assets/snack-promo-poster.jpg" alt="Snack promo poster sample" />
-        </div>
-        <div class="card-body">
-          <div class="card-top">
-            <div class="card-title">Promo Flyers &amp; Price Lists</div>
-            <div class="price">BZ$20–BZ$35</div>
-          </div>
-          <p class="card-desc">Eye-catching social promos, structured food/service price sheets, and matching bundles.</p>
-          <div class="card-foot">Paired with price-list layout</div>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="thumb">
-          <span class="tag">Invite &amp; Award</span>
-          <img src="assets/certificate-sample.jpg" alt="Certificate design sample" />
-        </div>
-        <div class="card-body">
-          <div class="card-top">
-            <div class="card-title">Digital Invites &amp; Certificates</div>
-            <div class="price">BZ$15–BZ$30</div>
-          </div>
-          <p class="card-desc">Shareable birthday/event invites and recognition certificates with clean typography.</p>
-          <div class="card-foot">Demo copy labeled on request</div>
-        </div>
-      </article>
-    </div>
-
-    <section class="order-card" id="order" style="margin-top: 3rem;">
-      <div>
-        <h2>Simple flat-rate booking</h2>
-        <p>
-          Send your text, photos, or rough sketch by email or DM. Confirm the scope,
-          pay via <strong>DigiWallet</strong>, and receive your final files digitally.
-        </p>
-      </div>
-      <div class="order-actions">
-        <a class="btn-light" href="mailto:northstardigital.bz@gmail.com?subject=NorthStar%20Digital%20Order">
-          Email northstardigital.bz@gmail.com
-        </a>
-        <div class="handle-note">Instagram / Social: @northstardigital.bz</div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    NorthStar Digital · Belmopan, Belize ·
-    <a href="mailto:northstardigital.bz@gmail.com">northstardigital.bz@gmail.com</a> ·
-    @northstardigital.bz
-  </footer>
-
-  <a class="stamp" href="#order" title="Book via DigiWallet">NS</a>
-</body>
-</html>
+    .thumb img { width:
