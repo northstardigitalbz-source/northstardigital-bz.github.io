@@ -448,6 +448,12 @@
 
   <script>
     var IG = "https://www.instagram.com/northstardigital.bz/";
+    var IG_DM = "https://ig.me/m/northstardigital.bz";
+    var PHONE_IG = /Android|iPhone|iPod|IEMobile|Opera Mini/i.test(navigator.userAgent);
+    function instagramMessageUrl(message) {
+      // Best-effort text prefill; Instagram does not officially guarantee ?text= support.
+      return IG_DM + "?text=" + encodeURIComponent(message);
+    }
     var MAIL = "northstardigital.bz@gmail.com";
     var PHONE_EMAIL_APP = /Android|iPhone|iPod|IEMobile|Opera Mini/i.test(navigator.userAgent);
     function gmailComposeUrl(to, subject, body) {
@@ -458,6 +464,14 @@
       return "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(to) +
         "&su=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
     }
+    (function () {
+      if (!PHONE_IG) return;
+      document.querySelectorAll('a[href="' + IG + '"]').forEach(function (link) {
+        link.href = instagramMessageUrl("Hi NorthStar Digital! I'm interested in your design services. Could you please tell me how to get started?");
+        link.removeAttribute("target");
+        link.removeAttribute("rel");
+      });
+    })();
     (function () {
       if (!PHONE_EMAIL_APP) return;
       document.querySelectorAll('a[href*="mail.google.com/mail/"]').forEach(function (link) {
@@ -535,7 +549,7 @@
       var subj = encodeURIComponent("NorthStar Digital: " + v.title);
       var body = encodeURIComponent("Hi NorthStar Digital,\n\nI'd like to book: " + v.title + "\nDetails: ");
       var emailUrl = gmailComposeUrl(MAIL, "NorthStar Digital: " + v.title, "Hi NorthStar Digital,\n\nI'd like to book: " + v.title + "\nDetails: ");
-      h += '<div class="svc-actions"><a class="btn-ig" href="' + IG + '" target="_blank" rel="noopener noreferrer">Book on Instagram</a>' +
+      h += '<div class="svc-actions"><a class="btn-ig" href="' + (PHONE_IG ? instagramMessageUrl("Hi NorthStar Digital! I'm interested in your " + v.title + ". Could you please tell me how to get started?") : IG) + '" ' + (PHONE_IG ? '' : 'target="_blank" rel="noopener noreferrer"') + '>Book on Instagram</a>' +
            '<a class="btn-mail" href="' + emailUrl + '" ' + (PHONE_EMAIL_APP ? '' : 'target="_blank" rel="noopener noreferrer"') + '>Open email app</a></div>';
       document.getElementById("svc-body").innerHTML = h;
       document.body.classList.add("lock");
