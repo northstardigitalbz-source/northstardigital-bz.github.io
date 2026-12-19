@@ -814,6 +814,18 @@ main#main-content {
 @media(prefers-reduced-transparency:reduce) {
   .nav { background:rgba(255,255,255,.96); -webkit-backdrop-filter:none; backdrop-filter:none; }
 }
+
+/* Give the main page canvas a deliberate, generous top curve */
+main#main-content {
+  border-radius:52px 52px 24px 24px;
+  overflow:clip;
+}
+@media(max-width:900px) {
+  main#main-content { border-radius:42px 42px 22px 22px; }
+}
+@media(max-width:680px) {
+  main#main-content { border-radius:32px 32px 18px 18px; }
+}
 </style>
 </head>
 <body>
@@ -831,7 +843,7 @@ main#main-content {
         <a href="#faq">Q&A</a>
         <a href="#contact">Contact</a>
       </div>
-      <a class="btn-nav" href="https://www.instagram.com/northstardigital.bz/" target="_blank" rel="noopener noreferrer">Start a design project</a>
+      <a class="btn-nav" href="https://www.instagram.com/northstardigital.bz/" target="_blank" rel="noopener noreferrer">Start on Instagram</a>
     </div>
   </nav>
 
@@ -843,7 +855,7 @@ main#main-content {
         <h1>Bring your ideas <span>into digital form.</span></h1>
         <p>Custom digital designs for individuals, creators and businesses in Belize. From QR cards and documents to promotional graphics, we turn your ideas into polished, ready-to-use designs.</p>
         <div class="hero-actions">
-          <a class="btn-ig" href="https://www.instagram.com/northstardigital.bz/" target="_blank" rel="noopener noreferrer">Start a design project</a>
+          <a class="btn-ig" href="https://www.instagram.com/northstardigital.bz/" target="_blank" rel="noopener noreferrer">Start on Instagram</a>
           <a class="btn-mail" href="https://mail.google.com/mail/?view=cm&fs=1&to=northstardigital.bz@gmail.com&su=NorthStar%20Digital%20Design%20Request&body=Hi%20NorthStar%20Digital%2C%0A%0AI%27d%20like%20to%20start%20a%20design%20project.%0A%0AService%3A%20%0ADetails%3A%20" target="_blank" rel="noopener noreferrer">Send an email</a>
         </div>
         <div class="hero-note"><span class="hero-note-dot"></span> Creative design. Digital-first. Made for you.</div>
@@ -1165,6 +1177,6 @@ main#main-content {
     dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
     dlg.addEventListener("close", function () { document.body.classList.remove("lock"); });
   </script>
-<a class="btn-ig mobile-book" href="https://ig.me/m/northstardigital.bz" aria-label="Start a project on Instagram">Start a design project</a>
+<a class="btn-ig mobile-book" href="https://ig.me/m/northstardigital.bz" aria-label="Start a project on Instagram">Start on Instagram</a>
 </body>
 </html>
