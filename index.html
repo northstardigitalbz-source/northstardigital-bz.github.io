@@ -436,6 +436,264 @@
       }
     }
 
+  
+    /* NorthStar — calm, editorial redesign */
+    :root {
+      --navy: #263653;
+      --navy-deep: #1B2942;
+      --navy-soft: #526987;
+      --cream: #FBFAF7;
+      --sand: #F2F5F7;
+      --line: #E7E9EC;
+      --ink: #293548;
+      --muted: #687487;
+      --amber: #DDEBFA;
+      --amber-soft: #EAF3FC;
+      --amber-ink: #315D8A;
+      --sky: #8BBDE8;
+    }
+    body {
+      background: #E9EAEC;
+      color: var(--ink);
+      line-height: 1.65;
+      background-attachment: scroll;
+    }
+    .nav {
+      position: relative;
+      max-width: 1240px;
+      margin: 26px auto 0;
+      background: #fff;
+      border: 1px solid rgba(255,255,255,.95);
+      border-bottom: 1px solid #F0F1F2;
+      border-radius: 20px 20px 0 0;
+      box-shadow: 0 16px 44px rgba(35,48,67,.07);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+    .nav-inner { padding: 1rem 2rem; }
+    .brand-horizontal { width: 230px; }
+    .nav-links { gap: 1.25rem; font-size: .92rem; }
+    .nav-links a { color: #526074; border: 0; border-radius: 8px; padding: .45rem .55rem; }
+    .nav-links a:hover { background: #F3F6F8; color: var(--navy); }
+    .btn-nav, .btn-ig, .card-btn {
+      background: var(--navy);
+      color: #fff;
+      border: 0;
+      border-radius: 9px;
+      box-shadow: none;
+      padding: .88rem 1.35rem;
+      transition: background .2s ease, transform .2s ease;
+    }
+    .btn-nav:hover, .btn-ig:hover, .card-btn:hover {
+      background: #3D5578;
+      transform: translateY(-1px);
+      box-shadow: none;
+    }
+    .btn-mail {
+      color: var(--navy);
+      border: 1px solid #DCE2E8;
+      background: rgba(255,255,255,.72);
+      border-radius: 9px;
+      box-shadow: none;
+      padding: .88rem 1.35rem;
+    }
+    .btn-mail:hover { background: #F4F7FA; transform: translateY(-1px); box-shadow: none; }
+    main {
+      max-width: 1240px;
+      margin: 0 auto;
+      background: #fff;
+      box-shadow: 0 18px 48px rgba(35,48,67,.055);
+    }
+    .hero {
+      color: var(--ink);
+      background: linear-gradient(180deg, #fff 0%, #FBFCFD 100%);
+      overflow: hidden;
+    }
+    .hero-bg { display: none; }
+    .hero-grid {
+      display: block;
+      max-width: 100%;
+      padding: 4.5rem 3rem 0;
+      text-align: center;
+    }
+    .hero-copy { max-width: 760px; margin: 0 auto; }
+    .hero-place {
+      display: inline-flex;
+      margin-bottom: 1.15rem;
+      padding: .38rem .85rem;
+      border-radius: 999px;
+      background: #F1F6FA;
+      color: #58799B;
+      font-size: .82rem;
+      letter-spacing: .025em;
+      font-weight: 700;
+    }
+    h1 {
+      max-width: 16ch;
+      margin: 0 auto 1rem;
+      color: #303B4B;
+      font-size: clamp(2.65rem, 5.5vw, 4.6rem);
+      line-height: 1.06;
+      letter-spacing: -.055em;
+      font-weight: 700;
+    }
+    h1 span { color: #4C8BCB; display: block; }
+    .hero-copy p {
+      max-width: 52ch;
+      margin: 0 auto 1.6rem;
+      color: #687487;
+      font-size: 1.05rem;
+    }
+    .hero-actions { justify-content: center; gap: .7rem; margin-bottom: 1.1rem; }
+    .hero-note {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      color: #778395;
+      font-size: .86rem;
+      font-weight: 600;
+    }
+    .hero-note-dot { width: 7px; height: 7px; border-radius: 50%; background: #8BBF9A; }
+    .hero-art {
+      max-width: 1050px;
+      margin: 2.2rem auto 0;
+      overflow: hidden;
+      border-radius: 16px 16px 0 0;
+      box-shadow: none;
+    }
+    .hero-art::before, .hero-art .live { display: none; }
+    .hero-art svg {
+      width: 100%;
+      border-radius: 16px 16px 0 0;
+      border: 0;
+      box-shadow: none;
+      display: block;
+    }
+    .section { padding: 5.2rem 0; }
+    .sec-head { margin-bottom: 2.35rem; }
+    h2 { color: #303F56; font-size: clamp(1.8rem, 3vw, 2.35rem); letter-spacing: -.04em; }
+    .sec-sub { color: #788394; font-size: 1rem; }
+    .grid { gap: 1.15rem; }
+    .card {
+      background: #fff;
+      border: 1px solid #E9EDF0;
+      border-radius: 14px;
+      box-shadow: 0 5px 20px rgba(35,48,67,.035);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+      transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+    }
+    .card:hover { transform: translateY(-3px); border-color: #D6E3EF; box-shadow: 0 12px 28px rgba(35,48,67,.08); }
+    .thumb { background: #EDF3F8; }
+    .card-body { padding: 1.35rem 1.4rem 1.5rem; }
+    .card-title { color: #34445C; }
+    .price, .availability {
+      background: #EEF5FB;
+      color: #426E98;
+      border: 0;
+      box-shadow: none;
+      font-size: .86rem;
+    }
+    .steps-band, .faq-band {
+      background: #F5F7F8;
+      border: 0;
+    }
+    .steps { gap: 1rem; }
+    .steps li {
+      padding: 1.25rem;
+      background: #fff;
+      border: 1px solid #E9EDF0;
+      border-radius: 13px;
+      box-shadow: none;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+    .steps li::before {
+      width: 36px; height: 36px;
+      margin-bottom: .9rem;
+      background: #EAF2F9;
+      color: #4777A5;
+      box-shadow: none;
+    }
+    .steps h3 { color: #34445C; }
+    .faq-item, .about-card {
+      background: #fff;
+      border: 1px solid #E8EDF1;
+      border-radius: 13px;
+      box-shadow: none;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+      transition: border-color .2s ease;
+    }
+    .faq-item:hover, .about-card:hover { transform: none; border-color: #D5E1EA; box-shadow: none; }
+    .faq-item summary { color: #34445C; }
+    .faq-item summary::after { color: #5A8CB9; }
+    .about-card { padding: 1.6rem; }
+    .about-card h3 { color: #34445C; }
+    .hub {
+      border-radius: 18px;
+      background: #263653;
+      background-image: linear-gradient(135deg, #263653, #344A69);
+      border: 0;
+      box-shadow: none;
+    }
+    .hub::after { display: none; }
+    .pay {
+      background: #fff;
+      border: 1px solid #EEF0F2;
+      border-radius: 14px;
+      box-shadow: none;
+    }
+    .note {
+      background: #F5F7F8;
+      border: 1px solid #E9EDF0;
+      border-radius: 13px;
+      box-shadow: none;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+    footer {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 3rem 0;
+      background: #fff;
+      border-radius: 0 0 20px 20px;
+      box-shadow: 0 18px 48px rgba(35,48,67,.055);
+    }
+    .mobile-book { border-radius: 9px; }
+    dialog.svc { border-radius: 18px; }
+    .sample { border-radius: 14px; box-shadow: none; }
+    @media (max-width: 1240px) {
+      .nav { margin: 0; border-radius: 0; }
+      main, footer { border-radius: 0; }
+    }
+    @media (max-width: 860px) {
+      .nav-inner { padding: .85rem 1.2rem; }
+      .nav-links {
+        background: #fff;
+        border: 1px solid #E8EDF1;
+        border-radius: 0 0 13px 13px;
+        box-shadow: 0 12px 24px rgba(35,48,67,.09);
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+      }
+    }
+    @media (max-width: 680px) {
+      .hero-grid { padding: 3.2rem 1.25rem 0; }
+      h1 { font-size: clamp(2.45rem, 10vw, 3.35rem); }
+      .hero-copy p { font-size: 1rem; }
+      .hero-art { margin-top: 1.8rem; border-radius: 12px 12px 0 0; }
+      .hero-art svg { border-radius: 12px 12px 0 0; min-height: 150px; }
+      .section { padding: 3.8rem 0; }
+      .nav-links { gap: .5rem; }
+      .hub { padding: 1.8rem 1.3rem; }
+      footer { padding: 2.4rem 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .card, .faq-item, .about-card, .btn-nav, .btn-ig, .btn-mail, .card-btn { transition: none; }
+      .card:hover, .faq-item:hover, .about-card:hover { transform: none; }
+    }
+
   </style>
 </head>
 <body>
@@ -459,107 +717,46 @@
 
   <main id="main-content">
   <header class="hero" id="top">
-    <svg class="hero-bg" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <defs>
-        <pattern id="dots" width="32" height="32" patternUnits="userSpaceOnUse">
-          <circle cx="2" cy="2" r="1.2" fill="rgba(230,225,216,0.14)" />
-        </pattern>
-      </defs>
-      <rect width="1200" height="600" fill="url(#dots)" />
-      <g fill="none" stroke="rgba(124,198,254,0.22)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M0 470 H180 L220 430 H420 L450 460 H640" />
-        <path d="M1200 140 H1020 L985 175 H820 L790 145 H700" />
-        <path d="M0 120 H120 L150 90 H300" />
-        <path d="M1200 520 H1040 L1010 490 H880" />
-      </g>
-      <g fill="rgba(124,198,254,0.55)">
-        <circle cx="640" cy="460" r="4" /><circle cx="700" cy="145" r="4" />
-        <circle cx="300" cy="90" r="4" /><circle cx="880" cy="490" r="4" />
-      </g>
-      <g fill="#E6E1D8">
-        <circle class="twinkle" cx="140" cy="210" r="2" />
-        <circle class="twinkle b" cx="520" cy="60" r="2.4" />
-        <circle class="twinkle c" cx="760" cy="300" r="1.8" />
-        <circle class="twinkle" cx="1090" cy="70" r="2.2" />
-        <circle class="twinkle b" cx="960" cy="360" r="1.8" />
-        <circle class="twinkle c" cx="360" cy="330" r="1.8" />
-      </g>
-      <!-- North star -->
-      <g class="pulse" transform="translate(1000 110)">
-        <path d="M0 -26 L5 -5 L26 0 L5 5 L0 26 L-5 5 L-26 0 L-5 -5 Z" fill="#7CC6FE" opacity="0.9" />
-        <circle r="38" fill="rgba(124,198,254,0.10)" />
-      </g>
-    </svg>
     <div class="hero-grid">
       <div class="hero-copy">
-        <span class="hero-place">Digital studio in Belmopan, Belize</span>
-        <h1>Warm, modern design for local creators and shops</h1>
-        <p>QR cards, clean PDFs, photo cutouts, promo flyers, invites and certificates. Simple flat rates and files that are ready to share.</p>
+        <span class="hero-place">A thoughtful little design studio · Belize</span>
+        <h1>Make your next idea <span>look beautiful.</span></h1>
+        <p>Lovely, practical designs for people, creators and small businesses. Tell us what you need — we’ll take care of the details.</p>
         <div class="hero-actions">
-          <a class="btn-ig" href="https://www.instagram.com/northstardigital.bz/" target="_blank" rel="noopener noreferrer">Book on Instagram</a>
-          <a class="btn-mail" href="https://mail.google.com/mail/?view=cm&fs=1&to=northstardigital.bz@gmail.com&su=NorthStar%20Digital%20Design%20Request&body=Hi%20NorthStar%20Digital%2C%0A%0AI%27d%20like%20to%20book%20a%20design.%0A%0AService%3A%20%0ADetails%3A%20" target="_blank" rel="noopener noreferrer">Open email app</a>
+          <a class="btn-ig" href="https://www.instagram.com/northstardigital.bz/" target="_blank" rel="noopener noreferrer">Start a project</a>
+          <a class="btn-mail" href="https://mail.google.com/mail/?view=cm&fs=1&to=northstardigital.bz@gmail.com&su=NorthStar%20Digital%20Design%20Request&body=Hi%20NorthStar%20Digital%2C%0A%0AI%27d%20like%20to%20book%20a%20design.%0A%0AService%3A%20%0ADetails%3A%20" target="_blank" rel="noopener noreferrer">Send an email</a>
         </div>
-        <ul class="facts">
-          <li>Flat rates from BZ$15 to BZ$35</li>
-          <li>Payment by DigiWallet only</li>
-          <li>Fastest replies on Instagram</li>
-        </ul>
+        <div class="hero-note"><span class="hero-note-dot"></span> Custom-made designs, ready to share</div>
       </div>
-      <div class="hero-art" aria-label="Illustration of a cozy desk at night with a laptop and lamp">
-        <svg viewBox="0 0 420 270" role="img" aria-label="A glowing laptop and warm lamp on a desk beside a night-sky window">
+      <div class="hero-art" role="img" aria-label="A soft, illustrated Belizean countryside with rolling green hills, clouds and a little cottage">
+        <svg viewBox="0 0 1100 390" aria-hidden="true">
           <defs>
-            <radialGradient id="lampGlow" cx="0.5" cy="0.5" r="0.5">
-              <stop offset="0" stop-color="#F6B66B" stop-opacity="0.55" />
-              <stop offset="1" stop-color="#F6B66B" stop-opacity="0" />
-            </radialGradient>
-            <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#1F3A66" />
-              <stop offset="1" stop-color="#12213D" />
-            </linearGradient>
+            <linearGradient id="softSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DCEEFF"/><stop offset="1" stop-color="#F7F8F4"/></linearGradient>
+            <linearGradient id="softHill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9DFAE"/><stop offset="1" stop-color="#A9C78D"/></linearGradient>
+            <linearGradient id="softHill2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DCE8C7"/><stop offset="1" stop-color="#BED4A5"/></linearGradient>
           </defs>
-          <rect width="420" height="270" rx="12" fill="#0B1322" />
-          <!-- window -->
-          <rect x="26" y="22" width="150" height="110" rx="8" fill="#0F1B33" stroke="rgba(230,225,216,0.28)" stroke-width="3" />
-          <line x1="101" y1="22" x2="101" y2="132" stroke="rgba(230,225,216,0.28)" stroke-width="3" />
-          <line x1="26" y1="77" x2="176" y2="77" stroke="rgba(230,225,216,0.28)" stroke-width="3" />
-          <g fill="#E6E1D8">
-            <circle class="twinkle" cx="50" cy="44" r="1.6" />
-            <circle class="twinkle b" cx="80" cy="102" r="1.4" />
-            <circle class="twinkle c" cx="128" cy="52" r="1.6" />
-            <circle class="twinkle" cx="150" cy="108" r="1.4" />
+          <rect width="1100" height="390" fill="url(#softSky)"/>
+          <g fill="#fff" opacity=".92">
+            <path d="M105 125c-2-25 19-43 44-39 12-31 62-31 76 0 31-4 52 17 49 39H105Z"/>
+            <path d="M680 93c0-20 17-35 38-32 12-26 52-26 64 0 26-3 44 14 41 32H680Z"/>
+            <path d="M880 170c0-17 14-29 31-27 10-22 44-22 54 0 21-2 37 12 34 27H880Z" opacity=".75"/>
           </g>
-          <path d="M142 38 a14 14 0 1 0 10 22 a11 11 0 1 1 -10 -22 Z" fill="#F4F1EB" />
-          <!-- desk -->
-          <rect x="0" y="206" width="420" height="64" fill="#15223B" />
-          <rect x="0" y="206" width="420" height="4" fill="rgba(246,182,107,0.35)" />
-          <!-- lamp -->
-          <circle cx="330" cy="150" r="110" fill="url(#lampGlow)" />
-          <path d="M330 206 V160 L352 120" stroke="#E6E1D8" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
-          <path d="M338 106 L374 130 L358 148 L322 124 Z" fill="#F6B66B" />
-          <rect x="314" y="204" width="32" height="6" rx="3" fill="#E6E1D8" />
-          <!-- laptop -->
-          <path d="M92 206 H268 L282 218 H78 Z" fill="#243860" />
-          <rect x="106" y="124" width="148" height="84" rx="6" fill="#0E1729" stroke="rgba(230,225,216,0.35)" stroke-width="2" />
-          <rect x="112" y="130" width="136" height="72" rx="3" fill="url(#screen)" />
-          <!-- QR-style blocks on screen -->
-          <g fill="#E6E1D8">
-            <rect x="122" y="140" width="22" height="22" rx="2" />
-            <rect x="126" y="144" width="14" height="14" rx="1" fill="#12213D" />
-            <rect x="130" y="148" width="6" height="6" />
-            <rect x="148" y="140" width="6" height="6" /><rect x="158" y="146" width="6" height="6" />
-            <rect x="148" y="154" width="6" height="6" /><rect x="122" y="168" width="6" height="6" />
-            <rect x="134" y="170" width="6" height="6" /><rect x="146" y="166" width="6" height="6" />
+          <path d="M0 275c115-65 210-55 315-8 111-74 233-70 345-4 118-72 254-72 440-5v132H0Z" fill="#DCE8C7"/>
+          <path d="M0 305c146-78 253-38 364 8 139-85 281-77 416-13 119-60 210-49 320-10v100H0Z" fill="url(#softHill2)"/>
+          <path d="M0 344c150-54 276-41 400 4 128-50 260-47 382-5 115-39 220-32 318-5v52H0Z" fill="url(#softHill)"/>
+          <g transform="translate(845 156)">
+            <path d="M0 78 85 10l86 68v104H0Z" fill="#F5E5D2"/>
+            <path d="m-12 82 97-82 98 82-12 13-86-72-85 72Z" fill="#B77D6B"/>
+            <rect x="67" y="117" width="35" height="65" rx="2" fill="#9B7667"/>
+            <rect x="20" y="99" width="27" height="28" rx="2" fill="#B9D7E8"/>
+            <rect x="127" y="99" width="27" height="28" rx="2" fill="#B9D7E8"/>
           </g>
-          <rect x="176" y="142" width="62" height="6" rx="3" fill="#7CC6FE" />
-          <rect x="176" y="156" width="48" height="5" rx="2.5" fill="rgba(230,225,216,0.5)" />
-          <rect x="176" y="168" width="56" height="5" rx="2.5" fill="rgba(230,225,216,0.5)" />
-          <rect x="176" y="184" width="30" height="8" rx="4" fill="#F6B66B" />
-          <!-- mug -->
-          <rect x="296" y="186" width="20" height="20" rx="3" fill="#E6E1D8" />
-          <path d="M316 191 a6 6 0 0 1 0 11" stroke="#E6E1D8" stroke-width="3" fill="none" />
-          <path class="pulse" d="M302 180 q-3 -6 0 -10 M310 180 q-3 -6 0 -10" stroke="rgba(230,225,216,0.5)" stroke-width="2" fill="none" stroke-linecap="round" />
+          <g fill="#789B69" opacity=".8">
+            <path d="M80 340q-10-55 16-84 27 31 12 84Z"/><path d="M95 340q6-64 43-83 13 43-27 83Z"/>
+            <path d="M1010 340q-10-55 16-84 27 31 12 84Z"/><path d="M1025 340q6-64 43-83 13 43-27 83Z"/>
+          </g>
+          <g fill="#F6C9C5" opacity=".8"><circle cx="250" cy="305" r="5"/><circle cx="265" cy="315" r="4"/><circle cx="735" cy="330" r="5"/><circle cx="750" cy="321" r="4"/></g>
         </svg>
-        <div class="live">Taking new orders</div>
       </div>
     </div>
   </header>
