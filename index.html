@@ -939,6 +939,11 @@ main#main-content {
     @keyframes samples-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
     @media (max-width: 680px) { .hero-samples .hero-track img { height: 210px; margin-right: .8rem; } .hero-track { animation-duration: 60s; } }
     @media (prefers-reduced-motion: reduce) { .hero-samples { overflow-x: auto; -webkit-mask-image: none; mask-image: none; } .hero-track { animation: none; } }
+  
+    /* --- round 6: hover lift + smooth slowdown (motion handled in script) --- */
+    .hero-track { padding: 26px 0 34px; }
+    .hero-samples .hero-track img { transition: transform .45s cubic-bezier(.2, .7, .2, 1), box-shadow .45s ease; will-change: transform; position: relative; }
+    .hero-samples .hero-track img:hover { transform: translateY(-14px) scale(1.05); box-shadow: 0 24px 42px rgba(43, 76, 108, .30); z-index: 2; }
   </style>
 </head>
 <body>
@@ -973,7 +978,7 @@ main#main-content {
         </div>
       </div>
       <div class="hero-samples" aria-label="Samples of our work">
-        <div class="hero-track"><img src="thumbs/sample-flyers-1.jpg" alt="Sample promo flyer for a bakery grand opening" width="424" height="600" decoding="async"><img src="thumbs/sample-qr-suite.jpg" alt="Sample QR code card reading Scan to connect" width="400" height="600" decoding="async"><img src="thumbs/sample-invites-1.jpg" alt="Sample birthday party invitation" width="426" height="600" decoding="async"><img src="thumbs/sample-docs-2.jpg" alt="Sample report PDF with a chart and a table" width="464" height="600" decoding="async"><img src="thumbs/sample-flyers-2.jpg" alt="Sample restaurant food price list" width="338" height="600" decoding="async"><img src="thumbs/sample-qr-plus.jpg" alt="Sample QR code with the NorthStar logo in the center" width="600" height="600" decoding="async"><img src="thumbs/sample-invites-2.jpg" alt="Sample employee of the month certificate" width="848" height="600" decoding="async"><img src="thumbs/sample-photo-1.jpg" alt="Sample product photo with the background removed" width="800" height="600" decoding="async"><img src="thumbs/sample-docs-1.jpg" alt="Sample handwritten notes turned into a document" width="500" height="600" decoding="async"><img src="thumbs/sample-qr-starter.jpg" alt="Sample black and white QR code" width="600" height="600" decoding="async"><img src="thumbs/sample-photo-2.jpg" alt="Sample phone cutout on a black background" width="800" height="600" decoding="async"><span class="dup" aria-hidden="true"><img src="thumbs/sample-flyers-1.jpg" alt="" width="424" height="600" decoding="async"><img src="thumbs/sample-qr-suite.jpg" alt="" width="400" height="600" decoding="async"><img src="thumbs/sample-invites-1.jpg" alt="" width="426" height="600" decoding="async"><img src="thumbs/sample-docs-2.jpg" alt="" width="464" height="600" decoding="async"><img src="thumbs/sample-flyers-2.jpg" alt="" width="338" height="600" decoding="async"><img src="thumbs/sample-qr-plus.jpg" alt="" width="600" height="600" decoding="async"><img src="thumbs/sample-invites-2.jpg" alt="" width="848" height="600" decoding="async"><img src="thumbs/sample-photo-1.jpg" alt="" width="800" height="600" decoding="async"><img src="thumbs/sample-docs-1.jpg" alt="" width="500" height="600" decoding="async"><img src="thumbs/sample-qr-starter.jpg" alt="" width="600" height="600" decoding="async"><img src="thumbs/sample-photo-2.jpg" alt="" width="800" height="600" decoding="async"></span></div>
+        <div class="hero-track"><img src="thumbs/sample-flyers-1.jpg" alt="Sample promo flyer for a bakery grand opening" width="424" height="600" decoding="async"><img src="thumbs/sample-qr-suite.jpg" alt="Sample QR code card reading Scan to connect" width="400" height="600" decoding="async"><img src="thumbs/sample-invites-1.jpg" alt="Sample birthday party invitation" width="426" height="600" decoding="async"><img src="thumbs/sample-docs-2.jpg" alt="Sample report PDF with a chart and a table" width="464" height="600" decoding="async"><img src="thumbs/sample-flyers-2.jpg" alt="Sample restaurant food price list" width="338" height="600" decoding="async"><img src="thumbs/sample-qr-plus.jpg" alt="Sample QR code with the NorthStar logo in the center" width="600" height="600" decoding="async"><img src="thumbs/sample-invites-2.jpg" alt="Sample employee of the month certificate" width="848" height="600" decoding="async"><img src="thumbs/sample-qr-starter.jpg" alt="Sample black and white QR code" width="600" height="600" decoding="async"><span class="dup" aria-hidden="true"><img src="thumbs/sample-flyers-1.jpg" alt="" width="424" height="600" decoding="async"><img src="thumbs/sample-qr-suite.jpg" alt="" width="400" height="600" decoding="async"><img src="thumbs/sample-invites-1.jpg" alt="" width="426" height="600" decoding="async"><img src="thumbs/sample-docs-2.jpg" alt="" width="464" height="600" decoding="async"><img src="thumbs/sample-flyers-2.jpg" alt="" width="338" height="600" decoding="async"><img src="thumbs/sample-qr-plus.jpg" alt="" width="600" height="600" decoding="async"><img src="thumbs/sample-invites-2.jpg" alt="" width="848" height="600" decoding="async"><img src="thumbs/sample-qr-starter.jpg" alt="" width="600" height="600" decoding="async"></span></div>
       </div>
       <p class="hero-samples-cap">Our own sample designs. Tap a service below to see more.</p>
     </div>
@@ -1289,6 +1294,27 @@ main#main-content {
       if (!b) return;
       function t() { b.classList.toggle('show', window.scrollY > 450); }
       window.addEventListener('scroll', t, { passive: true }); t();
+    })();
+  
+    (function () {
+      var box = document.querySelector('.hero-samples'), track = document.querySelector('.hero-track');
+      if (!box || !track || !window.requestAnimationFrame) return;
+      if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      track.style.animation = 'none';
+      var x = 0, speed = 0, target = 1, last = 0, half = 0, base = 0;
+      function measure() { half = track.scrollWidth / 2; base = half / (window.innerWidth <= 680 ? 60 : 80); }
+      measure(); window.addEventListener('resize', measure); window.addEventListener('load', measure);
+      box.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') target = 0; });
+      box.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') target = 1; });
+      function tick(t) {
+        var dt = last ? Math.min((t - last) / 1000, 0.1) : 0; last = t;
+        speed += (target - speed) * Math.min(1, dt * 2.5);
+        x -= base * speed * dt;
+        if (half && x <= -half) x += half;
+        track.style.transform = 'translate3d(' + x.toFixed(2) + 'px,0,0)';
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
     })();
   </script>
 <a class="btn-ig mobile-book" href="https://ig.me/m/northstardigital.bz" aria-label="Start a project on Instagram">Start on Instagram</a>
