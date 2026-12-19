@@ -69,6 +69,7 @@
     .brand { display: flex; align-items: center; gap: 0.85rem; text-decoration: none; margin-right: auto; }
     .brand-icon { width: 48px; height: 48px; display: block; }
     .brand-wordmark { color: var(--navy); font-family: "Sora", "DM Sans", sans-serif; font-size: 1.22rem; font-weight: 700; letter-spacing: -0.045em; line-height: 1.1; white-space: nowrap; }
+    .brand-horizontal { display: block; width: 255px; height: auto; }
     .brand-name { height: 28px; width: auto; display: block; }
     .brand-logo { display: block; width: 190px; height: auto; }
     .nav-toggle { display: none; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--navy); padding: 0.65rem 1rem; font: inherit; font-weight: 700; cursor: pointer; }
@@ -217,7 +218,7 @@
       body { font-size: 1rem; }
       .section { padding: 4rem 0; }
       .nav-inner { gap: 1rem; padding: 0.7rem 1.1rem; }
-      .brand { gap: 0.6rem; } .brand-logo { width: 145px; }
+      .brand { gap: 0.6rem; } .brand-logo { width: 145px; } .brand-horizontal { width: 205px; }
       .btn-nav { padding: 0.7rem 1.1rem; font-size: 0.85rem; }
       .grid { grid-template-columns: 1fr; }
       .card:nth-child(5) { grid-column: span 1; width: auto; }
@@ -442,7 +443,7 @@
   <nav class="nav" aria-label="Main navigation">
     <div class="nav-inner">
       <a class="brand" href="#top" aria-label="NorthStar Digital, home">
-        <svg class="brand-icon" viewBox="0 0 48 48" role="img" aria-label="NorthStar star logo" xmlns="http://www.w3.org/2000/svg"><rect width="48" height="48" rx="13" fill="#1E2B4D"/><path d="M24 5.5 27.4 18.1 38.5 9.5 29.9 20.6 42.5 24 29.9 27.4 38.5 38.5 27.4 29.9 24 42.5 20.6 29.9 9.5 38.5 18.1 27.4 5.5 24 18.1 20.6 9.5 9.5 20.6 18.1Z" fill="#F7F3E8"/></svg><span class="brand-wordmark">NorthStar Digital</span>
+        <img class="brand-horizontal" src="northstar-horizontal.svg" alt="NorthStar Digital" width="1874" height="369" />
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-links">Menu</button>
       <div class="nav-links" id="primary-links">
