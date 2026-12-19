@@ -846,11 +846,13 @@ main#main-content {
 }
 .belize-flag {
   display:block;
-  width:56px;
-  height:38px;
+  width:64px;
+  height:auto;
+  aspect-ratio:5 / 3;
+  object-fit:contain;
   flex:none;
-  border-radius:3px;
-  filter:drop-shadow(0 2px 4px rgba(15,24,48,.2));
+  border-radius:2px;
+  box-shadow:0 2px 5px rgba(15,24,48,.2);
 }
 .belize-trust-copy { display:grid; gap:.05rem; }
 .belize-trust-copy strong {
@@ -863,7 +865,7 @@ main#main-content {
 @media(max-width:680px) {
   .belize-trust { padding:.9rem 1rem; }
   .belize-trust-inner { gap:.65rem; }
-  .belize-flag { width:50px; height:34px; }
+  .belize-flag { width:56px; }
   .belize-trust-copy strong { font-size:.94rem; }
   .belize-trust-copy span { font-size:.82rem; }
 }
@@ -923,7 +925,7 @@ main#main-content {
 
   <section class="belize-trust" aria-label="About NorthStar Digital">
     <div class="belize-trust-inner">
-      <svg class="belize-flag" viewBox="0 0 48 32" role="img" aria-label="Flag of Belize" xmlns="http://www.w3.org/2000/svg"><rect width="48" height="32" fill="#171F6D"/><rect width="48" height="3" fill="#CE1126"/><rect y="29" width="48" height="3" fill="#CE1126"/><circle cx="24" cy="16" r="8.2" fill="#fff"/><path d="M20 10.7c-1.2 1.4-1.6 3.2-1.1 5.2l1.7 5.5h6.8l1.7-5.5c.5-2-.1-4-1.5-5.2-1.1-.9-2.4-.9-3.4.1-1-1-3-1-4.2-.1Z" fill="#7A4B2A"/><path d="M24 11v11M20 14h8M20.5 18h7" stroke="#D6B36A" stroke-width=".8" fill="none"/><path d="M18.5 12.5 16.8 10m12.7 2.5 1.7-2.5M19 21l-2 2m12-2 2 2" stroke="#267443" stroke-width="1.2" fill="none" stroke-linecap="round"/></svg>
+      <img class="belize-flag" src="https://nichbelize.org/wp-content/uploads/2026/08/Belize-Flag-72-dpi.jpg" alt="Official flag of Belize" width="100" height="60" loading="lazy" decoding="async">
       <span class="belize-trust-copy"><strong>A Young Belizean Business</strong><span>Locally based in Belmopan, creating for Belize.</span></span>
     </div>
   </section>
