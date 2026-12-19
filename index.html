@@ -416,6 +416,24 @@
       .faq-item p { transition: none; transform: none; }
     }
 
+    /* Performance tuning: keep the glass look while reducing repaint cost */
+    .nav { -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+    .nav-toggle, .card, .steps li, .faq-item, .about-card, .note, .svc-close {
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+    }
+    @media (max-width: 860px) {
+      body { background-attachment: scroll; }
+      .nav-links {
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px);
+      }
+      .card, .steps li, .faq-item, .about-card, .note {
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -663,7 +681,7 @@
             </div>
           </div>
           <div class="pay">
-            <img src="digiwallet-logo.png" alt="DigiWallet" />
+            <img src="digiwallet-logo.png" alt="DigiWallet" loading="lazy" decoding="async" />
             <strong>DigiWallet only</strong>
             <span>We accept payment through DigiWallet and no other method.</span>
           </div>
@@ -675,7 +693,7 @@
   <footer>
     <div class="container foot">
       <a class="brand" href="#top" aria-label="NorthStar Digital, back to top">
-        <img class="brand-logo" src="northstar-logo-light.png" alt="NorthStar Digital" width="900" height="343" />
+        <img class="brand-logo" src="northstar-logo-light.png" alt="NorthStar Digital" width="900" height="343" loading="lazy" decoding="async" />
       </a>
       <p class="foot-info">
         Belmopan, Belize<br />
