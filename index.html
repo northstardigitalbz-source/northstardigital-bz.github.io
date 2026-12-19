@@ -826,6 +826,50 @@ main#main-content {
 @media(max-width:680px) {
   main#main-content { border-radius:32px 32px 18px 18px; }
 }
+
+/* Belizean identity and local reassurance */
+.belize-trust {
+  position:relative;
+  z-index:3;
+  padding:1.05rem 1.5rem;
+  background:rgba(255,255,255,.78);
+  border-bottom:1px solid rgba(30,43,77,.08);
+}
+.belize-trust-inner {
+  max-width:1180px;
+  margin:0 auto;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:.9rem;
+  text-align:left;
+}
+.belize-flag {
+  display:grid;
+  place-items:center;
+  width:48px;
+  height:34px;
+  flex:none;
+  font-size:2rem;
+  line-height:1;
+  filter:drop-shadow(0 2px 3px rgba(15,24,48,.12));
+}
+.belize-trust-copy { display:grid; gap:.05rem; }
+.belize-trust-copy strong {
+  color:var(--navy);
+  font-family:"Sora","DM Sans",sans-serif;
+  font-size:1rem;
+  line-height:1.35;
+}
+.belize-trust-copy span { color:var(--muted); font-size:.9rem; line-height:1.4; }
+@media(max-width:680px) {
+  .belize-trust { padding:.9rem 1rem; }
+  .belize-trust-inner { gap:.65rem; }
+  .belize-flag { width:40px; font-size:1.8rem; }
+  .belize-trust-copy strong { font-size:.94rem; }
+  .belize-trust-copy span { font-size:.82rem; }
+}
+
 </style>
 </head>
 <body>
@@ -878,6 +922,13 @@ main#main-content {
 </svg></div>
     </div>
   </header>
+
+  <section class="belize-trust" aria-label="About NorthStar Digital">
+    <div class="belize-trust-inner">
+      <span class="belize-flag" role="img" aria-label="Flag of Belize">🇧🇿</span>
+      <span class="belize-trust-copy"><strong>A Young Belizean Business</strong><span>Locally based in Belmopan, creating for Belize.</span></span>
+    </div>
+  </section>
 
   <main>
     <section class="section" id="work">
