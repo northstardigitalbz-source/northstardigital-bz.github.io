@@ -932,12 +932,12 @@ main#main-content {
   
     /* --- round 5: scrolling samples strip --- */
     .hero-samples { display: block; overflow: hidden; max-width: 1200px; padding: 0; margin: 2.2rem auto 0; -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent); mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent); }
-    .hero-track { display: flex; width: max-content; padding: 10px 0 22px; animation: samples-scroll 80s linear infinite; }
+    .hero-track { display: flex; width: max-content; padding: 10px 0 22px; animation: samples-scroll 55s linear infinite; }
     .hero-track .dup { display: contents; }
     .hero-samples:hover .hero-track { animation-play-state: paused; }
     .hero-samples .hero-track img { flex: none; width: auto; height: 300px; aspect-ratio: auto; object-fit: cover; margin-right: 1.1rem; border-radius: 14px; box-shadow: 0 10px 26px rgba(43, 76, 108, .16); background: #EAF2F8; }
     @keyframes samples-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-    @media (max-width: 680px) { .hero-samples .hero-track img { height: 210px; margin-right: .8rem; } .hero-track { animation-duration: 60s; } }
+    @media (max-width: 680px) { .hero-samples .hero-track img { height: 210px; margin-right: .8rem; } .hero-track { animation-duration: 42s; } }
     @media (prefers-reduced-motion: reduce) { .hero-samples { overflow-x: auto; -webkit-mask-image: none; mask-image: none; } .hero-track { animation: none; } }
   
     /* --- round 6: hover lift + smooth slowdown (motion handled in script) --- */
@@ -1302,7 +1302,7 @@ main#main-content {
       if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       track.style.animation = 'none';
       var x = 0, speed = 0, target = 1, last = 0, half = 0, base = 0;
-      function measure() { half = track.scrollWidth / 2; base = half / (window.innerWidth <= 680 ? 60 : 80); }
+      function measure() { half = track.scrollWidth / 2; base = half / (window.innerWidth <= 680 ? 42 : 55); }
       measure(); window.addEventListener('resize', measure); window.addEventListener('load', measure);
       box.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') target = 0; });
       box.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') target = 1; });
