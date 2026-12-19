@@ -929,6 +929,16 @@ main#main-content {
   
     /* --- round 4: shorter copy --- */
     #about .about-grid { grid-template-columns: minmax(0, 760px); }
+  
+    /* --- round 5: scrolling samples strip --- */
+    .hero-samples { display: block; overflow: hidden; max-width: 1200px; padding: 0; margin: 2.2rem auto 0; -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent); mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent); }
+    .hero-track { display: flex; width: max-content; padding: 10px 0 22px; animation: samples-scroll 80s linear infinite; }
+    .hero-track .dup { display: contents; }
+    .hero-samples:hover .hero-track { animation-play-state: paused; }
+    .hero-samples .hero-track img { flex: none; width: auto; height: 300px; aspect-ratio: auto; object-fit: cover; margin-right: 1.1rem; border-radius: 14px; box-shadow: 0 10px 26px rgba(43, 76, 108, .16); background: #EAF2F8; }
+    @keyframes samples-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    @media (max-width: 680px) { .hero-samples .hero-track img { height: 210px; margin-right: .8rem; } .hero-track { animation-duration: 60s; } }
+    @media (prefers-reduced-motion: reduce) { .hero-samples { overflow-x: auto; -webkit-mask-image: none; mask-image: none; } .hero-track { animation: none; } }
   </style>
 </head>
 <body>
@@ -963,10 +973,7 @@ main#main-content {
         </div>
       </div>
       <div class="hero-samples" aria-label="Samples of our work">
-        <img src="sample-flyers-1.jpg" alt="Sample promo flyer for a bakery grand opening" width="1061" height="1500" decoding="async">
-        <img src="sample-qr-suite.jpg" alt="Sample QR code card reading Scan to connect" width="1000" height="1500" decoding="async">
-        <img src="sample-invites-1.jpg" alt="Sample birthday party invitation" width="1064" height="1500" loading="lazy" decoding="async">
-        <img src="sample-flyers-2.jpg" alt="Sample restaurant food price list" width="900" height="1600" loading="lazy" decoding="async">
+        <div class="hero-track"><img src="thumbs/sample-flyers-1.jpg" alt="Sample promo flyer for a bakery grand opening" width="424" height="600" decoding="async"><img src="thumbs/sample-qr-suite.jpg" alt="Sample QR code card reading Scan to connect" width="400" height="600" decoding="async"><img src="thumbs/sample-invites-1.jpg" alt="Sample birthday party invitation" width="426" height="600" decoding="async"><img src="thumbs/sample-docs-2.jpg" alt="Sample report PDF with a chart and a table" width="464" height="600" decoding="async"><img src="thumbs/sample-flyers-2.jpg" alt="Sample restaurant food price list" width="338" height="600" decoding="async"><img src="thumbs/sample-qr-plus.jpg" alt="Sample QR code with the NorthStar logo in the center" width="600" height="600" decoding="async"><img src="thumbs/sample-invites-2.jpg" alt="Sample employee of the month certificate" width="848" height="600" decoding="async"><img src="thumbs/sample-photo-1.jpg" alt="Sample product photo with the background removed" width="800" height="600" decoding="async"><img src="thumbs/sample-docs-1.jpg" alt="Sample handwritten notes turned into a document" width="500" height="600" decoding="async"><img src="thumbs/sample-qr-starter.jpg" alt="Sample black and white QR code" width="600" height="600" decoding="async"><img src="thumbs/sample-photo-2.jpg" alt="Sample phone cutout on a black background" width="800" height="600" decoding="async"><span class="dup" aria-hidden="true"><img src="thumbs/sample-flyers-1.jpg" alt="" width="424" height="600" decoding="async"><img src="thumbs/sample-qr-suite.jpg" alt="" width="400" height="600" decoding="async"><img src="thumbs/sample-invites-1.jpg" alt="" width="426" height="600" decoding="async"><img src="thumbs/sample-docs-2.jpg" alt="" width="464" height="600" decoding="async"><img src="thumbs/sample-flyers-2.jpg" alt="" width="338" height="600" decoding="async"><img src="thumbs/sample-qr-plus.jpg" alt="" width="600" height="600" decoding="async"><img src="thumbs/sample-invites-2.jpg" alt="" width="848" height="600" decoding="async"><img src="thumbs/sample-photo-1.jpg" alt="" width="800" height="600" decoding="async"><img src="thumbs/sample-docs-1.jpg" alt="" width="500" height="600" decoding="async"><img src="thumbs/sample-qr-starter.jpg" alt="" width="600" height="600" decoding="async"><img src="thumbs/sample-photo-2.jpg" alt="" width="800" height="600" decoding="async"></span></div>
       </div>
       <p class="hero-samples-cap">Our own sample designs. Tap a service below to see more.</p>
     </div>
