@@ -911,6 +911,16 @@ main#main-content {
     /* footer aligned with the rest of the page */
     .foot { justify-content: flex-start; gap: 1.5rem 3rem; }
     .foot-info { text-align: left; }
+  
+    /* --- round 2 --- */
+    .hero-samples { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.1rem; max-width: 1050px; margin: 2.2rem auto 0; padding: 0 1.25rem; }
+    .hero-samples img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; object-position: top; border-radius: 14px; background: #EAF2F8; box-shadow: 0 12px 30px rgba(43, 76, 108, .16); }
+    .hero-samples-cap { text-align: center; color: var(--muted); font-size: .95rem; margin: 1rem auto 2.5rem; padding: 0 1.25rem; }
+    @media (max-width: 680px) { .hero-samples { grid-template-columns: repeat(2, 1fr); gap: .8rem; margin-top: 1.8rem; } }
+    /* one main button: email becomes a quiet link in the hero */
+    .hero-actions .btn-mail { background: transparent; border-color: transparent; box-shadow: none; color: var(--navy); text-decoration: underline; text-underline-offset: 4px; }
+    .hero-actions .btn-mail:hover { background: transparent; transform: none; }
+    .steps-note { margin-top: 1.25rem; max-width: 70ch; color: var(--ink); font-size: .97rem; }
   </style>
 </head>
 <body>
@@ -943,24 +953,14 @@ main#main-content {
           <a class="btn-ig" href="https://www.instagram.com/northstardigital.bz/" target="_blank" rel="noopener noreferrer">Start on Instagram</a>
           <a class="btn-mail" href="https://mail.google.com/mail/?view=cm&fs=1&to=northstardigital.bz@gmail.com&su=NorthStar%20Digital%20Design%20Request&body=Hi%20NorthStar%20Digital%2C%0A%0AI%27d%20like%20to%20start%20a%20design%20project.%0A%0AService%3A%20%0ADetails%3A%20" target="_blank" rel="noopener noreferrer">Send an email</a>
         </div>
-        <div class="hero-note"><span class="hero-note-dot"></span> Creative design. Digital-first. Made for you.</div>
       </div>
-      <div class="hero-art tech-art" role="img" aria-label="Abstract digital workspace with interface panels, connected nodes and circuit lines">
-<svg viewBox="0 0 1100 390" aria-hidden="true" focusable="false">
-<defs>
-<linearGradient id="techBase" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4F8FC"/><stop offset="1" stop-color="#DCE9F5"/></linearGradient>
-<linearGradient id="techScreen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#263D5D"/><stop offset="1" stop-color="#416F9D"/></linearGradient>
-<pattern id="techGrid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#8DAAC4" opacity=".22"/></pattern>
-<filter id="techShadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#344C68" flood-opacity=".14"/></filter>
-</defs>
-<rect width="1100" height="390" fill="url(#techBase)"/><rect width="1100" height="390" fill="url(#techGrid)"/>
-<g fill="none" stroke="#77A4CA" stroke-width="2" opacity=".65"><path d="M0 95H130V140H245M850 50H965V105H1100M0 300H125V260H210M890 330H1010V280H1100"/><path d="M95 0V54H165V94M990 0V45H920V80"/></g>
-<g fill="#6D9BC3"><circle cx="130" cy="140" r="5"/><circle cx="245" cy="140" r="5"/><circle cx="965" cy="105" r="5"/><circle cx="125" cy="260" r="5"/><circle cx="1010" cy="280" r="5"/></g>
-<g transform="translate(105 70)" filter="url(#techShadow)"><rect width="300" height="220" rx="18" fill="#fff" stroke="#D7E3ED"/><rect x="20" y="20" width="260" height="30" rx="8" fill="#EEF3F8"/><circle cx="37" cy="35" r="4" fill="#77A6CF"/><circle cx="52" cy="35" r="4" fill="#A8C3DA"/><rect x="22" y="72" width="108" height="10" rx="5" fill="#A7BACB"/><rect x="22" y="94" width="74" height="7" rx="3" fill="#D0DCE6"/><rect x="22" y="125" width="118" height="70" rx="10" fill="#E9F1F8"/><path d="M35 177l25-22 19 12 25-30 22 17" fill="none" stroke="#548BB9" stroke-width="4" stroke-linecap="round"/><rect x="157" y="72" width="120" height="54" rx="9" fill="#F0F5F9"/><rect x="170" y="85" width="72" height="7" rx="3" fill="#A6BCD0"/><rect x="157" y="139" width="120" height="56" rx="9" fill="#EAF2F8"/><circle cx="181" cy="167" r="12" fill="#8CB5D7"/></g>
-<g transform="translate(420 36)" filter="url(#techShadow)"><rect width="365" height="290" rx="22" fill="#fff" stroke="#D5E1EC"/><rect x="16" y="16" width="333" height="258" rx="13" fill="url(#techScreen)"/><rect x="34" y="34" width="110" height="8" rx="4" fill="#A7C9E5"/><rect x="34" y="54" width="190" height="6" rx="3" fill="#91B4D3" opacity=".65"/><rect x="34" y="88" width="297" height="150" rx="10" fill="#F3F7FB"/><rect x="49" y="104" width="125" height="118" rx="7" fill="#DDEAF4"/><path d="M62 199l29-38 24 20 27-42 20 22" fill="none" stroke="#4C83B3" stroke-width="5" stroke-linecap="round"/><rect x="188" y="106" width="125" height="10" rx="5" fill="#A9BDCE"/><rect x="188" y="127" width="103" height="7" rx="3" fill="#CCD9E4"/><rect x="188" y="176" width="88" height="30" rx="8" fill="#4C83B3"/></g>
-<g transform="translate(820 100)" filter="url(#techShadow)"><rect width="190" height="150" rx="18" fill="#fff" stroke="#D5E1EC"/><rect x="18" y="18" width="154" height="68" rx="10" fill="#E8F1F8"/><path d="M50 53h28l14-16 16 30 14-14h27" fill="none" stroke="#548BB9" stroke-width="4" stroke-linecap="round"/><rect x="20" y="104" width="90" height="8" rx="4" fill="#A8BDCF"/><rect x="20" y="121" width="62" height="7" rx="3" fill="#D0DCE6"/><circle cx="153" cy="119" r="14" fill="#E8F2FA"/></g>
-<g fill="none" stroke="#5F96C4" stroke-width="2" opacity=".75"><circle cx="880" cy="65" r="18"/><circle cx="880" cy="65" r="30" stroke-dasharray="4 7"/><path d="M880 35V15M850 65H830"/></g>
-</svg></div>
+      <div class="hero-samples" aria-label="Samples of our work">
+        <img src="sample-flyers-1.jpg" alt="Sample promo flyer for a bakery grand opening" width="1061" height="1500" decoding="async">
+        <img src="sample-qr-suite.jpg" alt="Sample QR code card reading Scan to connect" width="1000" height="1500" decoding="async">
+        <img src="sample-invites-1.jpg" alt="Sample birthday party invitation" width="1064" height="1500" loading="lazy" decoding="async">
+        <img src="sample-flyers-2.jpg" alt="Sample restaurant food price list" width="900" height="1600" loading="lazy" decoding="async">
+      </div>
+      <p class="hero-samples-cap">A few of our designs. Tap a service below to see more samples.</p>
     </div>
   </header>
 
@@ -1047,6 +1047,7 @@ main#main-content {
           <li><h3>Review the design</h3><p>We create your design and share it for you to review. Let us know if anything needs adjusting.</p></li>
           <li><h3>Pay and receive</h3><p>Once the design is approved, complete payment through DigiWallet. We’ll then provide your finished, ready-to-use files.</p></li>
         </ol>
+        <p class="steps-note"><strong>All sales are final.</strong> Check your design carefully before you pay. Refunds are not available.</p>
         <p class="availability">Available: 2:30 PM – 9:30 PM (Belize time)</p>
       </div>
     </section>
@@ -1114,8 +1115,7 @@ main#main-content {
       <p class="foot-info">
         Belmopan, Belize<br />
         <a href="https://www.instagram.com/northstardigital.bz/" target="_blank" rel="noopener noreferrer">@northstardigital.bz</a> &nbsp;|&nbsp;
-        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=northstardigital.bz@gmail.com" target="_blank" rel="noopener noreferrer">northstardigital.bz@gmail.com</a><br />
-        Payment: DigiWallet only
+        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=northstardigital.bz@gmail.com" target="_blank" rel="noopener noreferrer">northstardigital.bz@gmail.com</a>
       </p>
     </div>
     <div class="container">
