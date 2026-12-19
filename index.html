@@ -841,8 +841,30 @@ main#main-content {
   display:flex;
   align-items:center;
   justify-content:center;
-  gap:.9rem;
+  gap:1.6rem;
   text-align:left;
+}
+.trust-item {
+  display:flex;
+  align-items:center;
+  gap:.85rem;
+  min-width:0;
+}
+.trust-divider {
+  width:1px;
+  height:46px;
+  flex:none;
+  background:rgba(30,43,77,.14);
+}
+.trust-digiwallet {
+  display:block;
+  width:76px;
+  height:48px;
+  object-fit:contain;
+  flex:none;
+  background:#fff;
+  border-radius:5px;
+  box-shadow:0 2px 5px rgba(15,24,48,.1);
 }
 .belize-flag {
   display:block;
@@ -864,8 +886,11 @@ main#main-content {
 .belize-trust-copy span { color:var(--muted); font-size:.9rem; line-height:1.4; }
 @media(max-width:680px) {
   .belize-trust { padding:.9rem 1rem; }
-  .belize-trust-inner { gap:.65rem; }
+  .belize-trust-inner { gap:1rem; flex-wrap:wrap; }
+  .trust-item { gap:.6rem; }
+  .trust-divider { height:38px; }
   .belize-flag { width:56px; }
+  .trust-digiwallet { width:64px; height:42px; }
   .belize-trust-copy strong { font-size:.94rem; }
   .belize-trust-copy span { font-size:.82rem; }
 }
@@ -923,10 +948,17 @@ main#main-content {
     </div>
   </header>
 
-  <section class="belize-trust" aria-label="About NorthStar Digital">
+  <section class="belize-trust" aria-label="Belizean business and payment information">
     <div class="belize-trust-inner">
-      <img class="belize-flag" src="belize-flag.webp" alt="Flag of Belize" width="240" height="160" loading="lazy" decoding="async">
-      <span class="belize-trust-copy"><strong>A Young Belizean Business</strong><span>Locally based in Belmopan, creating for Belize.</span></span>
+      <div class="trust-item trust-belize">
+        <img class="belize-flag" src="belize-flag.webp" alt="Flag of Belize" width="240" height="160" loading="lazy" decoding="async">
+        <span class="belize-trust-copy"><strong>A Young Belizean Business</strong><span>Locally based in Belmopan, creating for Belize.</span></span>
+      </div>
+      <div class="trust-divider" aria-hidden="true"></div>
+      <div class="trust-item trust-payment">
+        <img class="trust-digiwallet" src="digiwallet-logo.png" alt="DigiWallet logo" width="180" height="90" loading="lazy" decoding="async">
+        <span class="belize-trust-copy"><strong>DigiWallet Only</strong><span>We accept payment through DigiWallet.</span></span>
+      </div>
     </div>
   </section>
 
