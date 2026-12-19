@@ -110,8 +110,8 @@
     /* Services */
     .grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1.75rem; }
     .card { grid-column: span 2; background: #fff; border: 1px solid var(--line); border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; cursor: pointer; transition: border-color 0.15s ease; }
-    .card:nth-child(4) { grid-column: 2 / span 2; }
-    .card:nth-child(5) { grid-column: 4 / span 2; }
+    .card:nth-child(4) { grid-column: 1 / span 3; }
+    .card:nth-child(5) { grid-column: 4 / span 3; }
     .card:hover { border-color: var(--navy); }
     .thumb { aspect-ratio: 4 / 3; background: var(--navy-deep); }
     .thumb svg { width: 100%; height: 100%; display: block; }
@@ -895,7 +895,23 @@ main#main-content {
   .belize-trust-copy span { font-size:.82rem; }
 }
 
-</style>
+
+    /* --- design fixes --- */
+    /* phones: header shows only logo + Menu; the floating button appears after the hero */
+    @media (max-width: 680px) {
+      .btn-nav { display: none; }
+      .mobile-book { opacity: 0; pointer-events: none; transform: translateY(10px); transition: opacity .2s ease, transform .2s ease; }
+      .mobile-book.show { opacity: 1; pointer-events: auto; transform: none; }
+    }
+    /* contact panel: clearly clickable email button */
+    .hub .btn-mail { background: #fff; color: var(--navy-deep); border-color: #fff; }
+    .hub .btn-mail:hover { background: #EAF1F8; border-color: #EAF1F8; }
+    /* tighter gap between About and Contact */
+    #contact { padding-top: 0; }
+    /* footer aligned with the rest of the page */
+    .foot { justify-content: flex-start; gap: 1.5rem 3rem; }
+    .foot-info { text-align: left; }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -1026,10 +1042,10 @@ main#main-content {
           <p class="sec-sub">We handle the design work so you can spend more time running your business, serving customers, or enjoying your day.</p>
         </div>
         <ol class="steps">
-          <li><h3>1. Share your design idea</h3><p>Message us on Instagram or Gmail. Tell us which service you want, what the design is for, and any important details, text, colours or style ideas.</p></li>
-          <li><h3>2. Confirm the project</h3><p>We’ll discuss your requirements, confirm the price and agree on the expected delivery timeframe before work begins.</p></li>
-          <li><h3>3. Review the design</h3><p>We create your design and share it for you to review. Let us know if anything needs adjusting.</p></li>
-          <li><h3>4. Pay and receive</h3><p>Once the design is approved, complete payment through DigiWallet. We’ll then provide your finished, ready-to-use files.</p></li>
+          <li><h3>Share your design idea</h3><p>Message us on Instagram or Gmail. Tell us which service you want, what the design is for, and any important details, text, colours or style ideas.</p></li>
+          <li><h3>Confirm the project</h3><p>We’ll discuss your requirements, confirm the price and agree on the expected delivery timeframe before work begins.</p></li>
+          <li><h3>Review the design</h3><p>We create your design and share it for you to review. Let us know if anything needs adjusting.</p></li>
+          <li><h3>Pay and receive</h3><p>Once the design is approved, complete payment through DigiWallet. We’ll then provide your finished, ready-to-use files.</p></li>
         </ol>
         <p class="availability">Available: 2:30 PM – 9:30 PM (Belize time)</p>
       </div>
@@ -1258,6 +1274,13 @@ main#main-content {
     document.getElementById("svc-close").addEventListener("click", function () { dlg.close(); });
     dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
     dlg.addEventListener("close", function () { document.body.classList.remove("lock"); });
+  
+    (function () {
+      var b = document.querySelector('.mobile-book');
+      if (!b) return;
+      function t() { b.classList.toggle('show', window.scrollY > 450); }
+      window.addEventListener('scroll', t, { passive: true }); t();
+    })();
   </script>
 <a class="btn-ig mobile-book" href="https://ig.me/m/northstardigital.bz" aria-label="Start a project on Instagram">Start on Instagram</a>
 </body>
