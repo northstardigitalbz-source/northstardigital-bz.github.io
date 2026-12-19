@@ -949,6 +949,35 @@ main#main-content {
     .hero-track { padding: 26px 0 34px; }
     .hero-samples .hero-track img { transition: transform .45s cubic-bezier(.2, .7, .2, 1), box-shadow .45s ease; will-change: transform; position: relative; }
     .hero-samples .hero-track img:hover { transform: translateY(-14px) scale(1.05); box-shadow: 0 24px 42px rgba(43, 76, 108, .30); z-index: 2; }
+  
+    /* --- round 8: English / Spanish switch --- */
+    .lang-toggle { display: inline-flex; align-items: center; gap: 2px; padding: 3px; border: 1px solid var(--line); border-radius: 999px; background: #fff; flex: none; }
+    .lang-toggle button { border: 0; background: transparent; color: var(--navy); font: inherit; font-weight: 700; font-size: .8rem; letter-spacing: .03em; padding: .38rem .7rem; border-radius: 999px; cursor: pointer; }
+    .lang-toggle button[aria-pressed="true"] { background: var(--navy); color: #fff; }
+    .lang-toggle button:focus-visible { outline: 3px solid #7FB0DC; outline-offset: 2px; }
+    @media (max-width: 680px) { .lang-toggle { margin-left: auto; margin-right: .5rem; } .lang-toggle button { padding: .34rem .6rem; } }
+    /* keep the logo from being squeezed; collapse the links into the Menu button on mid-size screens */
+    @media (min-width: 861px) { .brand { flex: none; } .nav-inner { gap: 1rem; } }
+    @media (min-width: 1201px) { .nav-inner { padding-left: 1.25rem; padding-right: 1.25rem; } }
+    @media (max-width: 430px) {
+      .brand-horizontal { width: clamp(112px, 33vw, 150px); }
+      .nav-toggle { padding: .5rem .75rem; font-size: .9rem; }
+      .lang-toggle { margin-right: .3rem; }
+      .lang-toggle button { padding: .3rem .5rem; font-size: .75rem; }
+    }
+    @media (max-width: 345px) {
+      .brand-horizontal { width: 96px; }
+      .nav-inner { gap: .35rem; padding-left: .45rem; padding-right: .45rem; }
+      .nav-toggle { padding: .45rem .55rem; font-size: .85rem; }
+      .lang-toggle { margin-right: .15rem; }
+      .lang-toggle button { padding: .28rem .42rem; }
+    }
+    @media (min-width: 861px) and (max-width: 1200px) {
+      .nav-inner { position: relative; flex-wrap: wrap; }
+      .nav-toggle { display: inline-flex; align-items: center; justify-content: center; }
+      .nav-links { display: none; position: absolute; top: calc(100% + 8px); left: 0; right: 0; padding: 1rem 1.25rem 1.2rem; flex-direction: column; gap: .85rem; background: rgba(255, 255, 255, .98); border: 1px solid #E5ECF2; border-radius: 14px; box-shadow: 0 14px 28px rgba(35, 55, 78, .12); }
+      .nav-links.open { display: flex; }
+    }
   </style>
 </head>
 <body>
@@ -966,6 +995,7 @@ main#main-content {
         <a href="#faq">Q&A</a>
         <a href="#contact">Contact</a>
       </div>
+      <div class="lang-toggle" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button><button type="button" data-lang="es" lang="es" aria-pressed="false">ES</button></div>
       <a class="btn-nav" href="https://www.instagram.com/northstardigital.bz/" target="_blank" rel="noopener noreferrer">Start on Instagram</a>
     </div>
   </nav>
@@ -1240,23 +1270,23 @@ main#main-content {
 
     function openService(key) {
       var v = SERVICES[key]; if (!v) return;
-      document.getElementById("svc-title").textContent = v.title;
-      document.getElementById("svc-price").textContent = v.price;
-      var h = '<section><h3>What is included</h3><p>' + esc(v.includes) + '</p></section>';
-      h += '<section><h3>Samples</h3><p class="samples-note">These are samples created by me to show my style and quality. Tap an image to view it larger.</p><div class="samples-list">';
+      document.getElementById("svc-title").textContent = t(v.title);
+      document.getElementById("svc-price").textContent = t(v.price);
+      var h = '<section><h3>' + esc(t("What is included")) + '</h3><p>' + esc(t(v.includes)) + '</p></section>';
+      h += '<section><h3>' + esc(t("Samples")) + '</h3><p class="samples-note">' + esc(t("These are samples created by me to show my style and quality. Tap an image to view it larger.")) + '</p><div class="samples-list">';
       v.samples.forEach(function (x) {
-        h += '<article class="sample"><div class="sample-img"><div' + (x.checker ? ' class="checker"' : '') + '><a href="' + x.file + '" target="_blank" rel="noopener noreferrer"><img src="' + x.file + '" alt="Sample: ' + esc(x.name) + '" loading="lazy" /></a></div>';
-        if (x.before) h += '<div class="before"><a href="' + x.before.file + '" target="_blank" rel="noopener noreferrer"><img src="' + x.before.file + '" alt="' + esc(x.before.caption) + '" loading="lazy" /></a><span>' + esc(x.before.caption) + '</span></div>';
-        h += '</div><div class="sample-info"><h4>' + esc(x.name) + '</h4><span class="svc-price">' + esc(x.price) + '</span><p>' + esc(x.desc) + '</p>';
-        if (x.link) h += '<a class="btn-mail" href="' + x.link.href + '" target="_blank" rel="noopener noreferrer">' + esc(x.link.text) + '</a>';
+        h += '<article class="sample"><div class="sample-img"><div' + (x.checker ? ' class="checker"' : '') + '><a href="' + x.file + '" target="_blank" rel="noopener noreferrer"><img src="' + x.file + '" alt="' + esc(t("Sample:")) + ' ' + esc(t(x.name)) + '" loading="lazy" /></a></div>';
+        if (x.before) h += '<div class="before"><a href="' + x.before.file + '" target="_blank" rel="noopener noreferrer"><img src="' + x.before.file + '" alt="' + esc(t(x.before.caption)) + '" loading="lazy" /></a><span>' + esc(t(x.before.caption)) + '</span></div>';
+        h += '</div><div class="sample-info"><h4>' + esc(t(x.name)) + '</h4><span class="svc-price">' + esc(t(x.price)) + '</span><p>' + esc(t(x.desc)) + '</p>';
+        if (x.link) h += '<a class="btn-mail" href="' + x.link.href + '" target="_blank" rel="noopener noreferrer">' + esc(t(x.link.text)) + '</a>';
         h += '</div></article>';
       });
       h += '</div></section>';
       var subj = encodeURIComponent("NorthStar Digital: " + v.title);
       var body = encodeURIComponent("Hi NorthStar Digital,\n\nI'd like to request: " + v.title + "\nDetails: ");
-      var emailUrl = gmailComposeUrl(MAIL, "NorthStar Digital: " + v.title, "Hi NorthStar Digital,\n\nI'd like to request: " + v.title + "\nDetails: ");
-      h += '<div class="svc-actions"><a class="btn-ig" href="' + (PHONE_IG ? instagramMessageUrl() : IG) + '" ' + (PHONE_IG ? '' : 'target="_blank" rel="noopener noreferrer"') + '>Message on Instagram</a>' +
-           '<a class="btn-mail" href="' + emailUrl + '" ' + (PHONE_EMAIL_APP ? '' : 'target="_blank" rel="noopener noreferrer"') + '>Email NorthStar</a></div>';
+      var emailUrl = gmailComposeUrl(MAIL, "NorthStar Digital: " + t(v.title), t("Hi NorthStar Digital,") + "\n\n" + t("I'd like to request:") + " " + t(v.title) + "\n" + t("Details:") + " ");
+      h += '<div class="svc-actions"><a class="btn-ig" href="' + (PHONE_IG ? instagramMessageUrl() : IG) + '" ' + (PHONE_IG ? '' : 'target="_blank" rel="noopener noreferrer"') + '>' + esc(t("Message on Instagram")) + '</a>' +
+           '<a class="btn-mail" href="' + emailUrl + '" ' + (PHONE_EMAIL_APP ? '' : 'target="_blank" rel="noopener noreferrer"') + '>' + esc(t("Email NorthStar")) + '</a></div>';
       document.getElementById("svc-body").innerHTML = h;
       document.body.classList.add("lock");
       dlg.showModal(); dlg.scrollTop = 0;
@@ -1320,6 +1350,72 @@ main#main-content {
         requestAnimationFrame(tick);
       }
       requestAnimationFrame(tick);
+    })();
+  
+    (function () {
+      var ES = {"Skip to content": "Saltar al contenido", "Menu": "Menú", "Services": "Servicios", "How it works": "Cómo funciona", "About": "Nosotros", "Q&A": "Preguntas", "Contact": "Contacto", "Start on Instagram": "Empieza en Instagram", "Creative digital design · Belize": "Diseño digital creativo · Belice", "Bring your ideas": "Convierte tus ideas", "into digital form.": "en diseño digital.", "Custom digital designs for individuals, creators and businesses in Belize. From QR cards and documents to promotional graphics, we turn your ideas into polished, ready-to-use designs.": "Diseños digitales a la medida para personas, creadores y negocios en Belice. Desde tarjetas QR y documentos hasta gráficos promocionales, convertimos tus ideas en diseños pulidos y listos para usar.", "Send an email": "Enviar un correo", "Our own sample designs. Tap a service below to see more.": "Diseños de muestra hechos por nosotros. Toca un servicio abajo para ver más.", "A Young Belizean Business": "Un negocio joven de Belice", "Locally based in Belmopan, creating for Belize.": "Con sede en Belmopan, creando para Belice.", "DigiWallet Only": "Solo DigiWallet", "We accept payment through DigiWallet.": "Aceptamos pagos por DigiWallet.", "Services and samples": "Servicios y muestras", "Simple flat prices. Tap any service to see what is included and view real samples.": "Precios fijos y sencillos. Toca cualquier servicio para ver qué incluye y ver muestras reales.", "Custom QR code cards": "Tarjetas QR personalizadas", "3 tiers: BZ$15 / $20 / $25": "3 niveles: BZ$15 / $20 / $25", "Scannable cards for your Instagram, menu, website or payments. From simple black and white to a full matching set.": "Tarjetas escaneables para tu Instagram, menú, sitio web o pagos. Desde un sencillo blanco y negro hasta un conjunto completo a juego.", "See details and samples": "Ver detalles y muestras", "Document creation and PDFs": "Creación de documentos y PDF", "BZ$15 per 2 pages": "BZ$15 por 2 páginas", "Your notes turned into organized documents and clean PDFs. Tables and graphs welcome. +BZ$5 per extra page.": "Tus notas convertidas en documentos organizados y PDF limpios. Las tablas y gráficas son bienvenidas. +BZ$5 por página extra.", "Product photo cleanup": "Limpieza de fotos de productos", "BZ$15 for 1–10 photos": "BZ$15 por 1–10 fotos", "Background removal and crisp PNG cutouts so your products look consistent in catalogs and stories.": "Eliminación de fondo y recortes PNG nítidos para que tus productos se vean uniformes en catálogos e historias.", "Promo flyers and price lists": "Volantes promocionales y listas de precios", "BZ$25 to BZ$35": "BZ$25 a BZ$35", "Eye-catching social graphics paired with clear, easy-to-read service or menu price sheets.": "Gráficos llamativos para redes sociales junto con listas de precios de servicios o menús, claras y fáciles de leer.", "Digital invites and certificates": "Invitaciones digitales y certificados", "BZ$20 to BZ$30": "BZ$20 a BZ$30", "Shareable event invitations and recognition certificates, ready to send online or print.": "Invitaciones para eventos y certificados de reconocimiento, listos para enviar en línea o imprimir.", "From idea to finished design": "De la idea al diseño terminado", "Four steps. Most designs are ready in 1 to 2 days.": "Cuatro pasos. La mayoría de los diseños están listos en 1 a 2 días.", "Message us": "Escríbenos", "Tell us the service, what it is for, and any text, colours or style ideas.": "Cuéntanos el servicio, para qué es y cualquier texto, color o idea de estilo.", "Agree on price and date": "Acordamos precio y fecha", "We confirm the price and delivery date before we start.": "Confirmamos el precio y la fecha de entrega antes de empezar.", "Review your design": "Revisa tu diseño", "Up to 3 rounds of changes are included.": "Se incluyen hasta 3 rondas de cambios.", "Pay and get your files": "Paga y recibe tus archivos", "Pay through DigiWallet once you approve. You receive PNG and PDF files.": "Paga por DigiWallet cuando apruebes el diseño. Recibes archivos PNG y PDF.", "All sales are final.": "Todas las ventas son definitivas.", "Check your design carefully before you pay. Refunds are not available.": "Revisa tu diseño con cuidado antes de pagar. No se hacen reembolsos.", "Questions? We have answers.": "¿Preguntas? Tenemos respuestas.", "Quick answers before you message us.": "Respuestas rápidas antes de escribirnos.", "How long will my design take?": "¿Cuánto tardará mi diseño?", "Most designs are ready in 1 to 2 days. We confirm the exact date with you before we start.": "La mayoría de los diseños están listos en 1 a 2 días. Confirmamos la fecha exacta contigo antes de empezar.", "Can I ask for changes?": "¿Puedo pedir cambios?", "Yes. Up to 3 rounds of changes are included.": "Sí. Se incluyen hasta 3 rondas de cambios.", "What files will I receive?": "¿Qué archivos recibiré?", "PNG and PDF files. If you want to edit the design yourself, we can give you an editable Canva link for BZ$15 extra.": "Archivos PNG y PDF. Si quieres editar el diseño tú mismo, podemos darte un enlace editable de Canva por BZ$15 adicionales.", "What should I send you?": "¿Qué debo enviarles?", "Any text, photos or logo you want used. Send them on Instagram or Gmail, as there is no upload form on this site.": "Cualquier texto, foto o logo que quieras usar. Envíalos por Instagram o Gmail, ya que este sitio no tiene formulario para subir archivos.", "How do I pay?": "¿Cómo pago?", "After you approve the design, pay through DigiWallet, the only method we accept. Then we send your files.": "Después de aprobar el diseño, paga por DigiWallet, el único método que aceptamos. Luego te enviamos tus archivos.", "About NorthStar Digital": "Sobre NorthStar Digital", "A student-led studio in Belmopan": "Un estudio estudiantil en Belmopan", "NorthStar Digital is run by a young Belizean student. We design QR cards, PDFs, flyers, invites and certificates for individuals, creators and small businesses in Belize, with flat prices and quick turnaround.": "NorthStar Digital es un proyecto estudiantil de Belice, dirigido por una persona joven. Diseñamos tarjetas QR, PDF, volantes, invitaciones y certificados para personas, creadores y pequeños negocios en Belice, con precios fijos y entrega rápida.", "Have a design project in mind?": "¿Tienes un proyecto de diseño en mente?", "Message": "Escríbenos a", "on Instagram for the fastest reply, or email": "en Instagram para una respuesta más rápida, o envía un correo a", ". We reply 2:30 PM to 9:30 PM, Belize time.": ". Respondemos de 2:30 PM a 9:30 PM, hora de Belice.", "Message on Instagram": "Escríbenos por Instagram", "Email NorthStar": "Envía un correo a NorthStar", "DigiWallet only": "Solo DigiWallet", "We accept payment through DigiWallet and no other method.": "Aceptamos pagos por DigiWallet y ningún otro método.", "Belmopan, Belize": "Belmopan, Belice", "Before placing an order": "Antes de hacer un pedido", "NorthStar Digital is a small, student-led design studio. Please provide clear project details so we can confirm the scope, price and expected timeframe before starting.": "NorthStar Digital es un pequeño estudio de diseño estudiantil. Por favor da detalles claros del proyecto para que podamos confirmar el alcance, el precio y el plazo esperado antes de empezar.", "All sales are final; refunds are not available.": "Todas las ventas son definitivas; no se hacen reembolsos.", "Main navigation": "Navegación principal", "NorthStar Digital, home": "NorthStar Digital, inicio", "Samples of our work": "Muestras de nuestro trabajo", "Sample promo flyer for a bakery grand opening": "Muestra de volante promocional para la inauguración de una panadería", "Sample QR code card reading Scan to connect": "Muestra de tarjeta QR con el texto \"Scan to connect\"", "Sample birthday party invitation": "Muestra de invitación de cumpleaños", "Sample report PDF with a chart and a table": "Muestra de informe en PDF con una gráfica y una tabla", "Sample restaurant food price list": "Muestra de lista de precios de un restaurante", "Sample QR code with the NorthStar logo in the center": "Muestra de código QR con el logo de NorthStar en el centro", "Sample employee of the month certificate": "Muestra de certificado de empleado del mes", "Sample black and white QR code": "Muestra de código QR en blanco y negro", "Belizean business and payment information": "Información del negocio de Belice y del pago", "Flag of Belize": "Bandera de Belice", "DigiWallet logo": "Logo de DigiWallet", "Sample QR code card with the NorthStar logo in the center": "Muestra de tarjeta QR con el logo de NorthStar en el centro", "Sample product photo with the background removed": "Muestra de foto de producto con el fondo eliminado", "NorthStar Digital, back to top": "NorthStar Digital, volver arriba", "Important ordering information": "Información importante para pedidos", "Close details": "Cerrar detalles", "Start a project on Instagram": "Empieza un proyecto en Instagram", "Language": "Idioma", "NorthStar Digital | Creative Digital Design in Belize": "NorthStar Digital | Diseño digital creativo en Belice", "NorthStar Digital creates custom designs for local people, creators and businesses in Belize. Explore QR cards, PDFs, product photo cleanup, flyers, invitations and certificates.": "NorthStar Digital crea diseños personalizados para personas, creadores y negocios en Belice. Explora tarjetas QR, PDF, limpieza de fotos de productos, volantes, invitaciones y certificados.", "What is included": "Qué incluye", "Samples": "Muestras", "Sample:": "Muestra:", "These are samples created by me to show my style and quality. Tap an image to view it larger.": "Estas son muestras creadas por mí para mostrar mi estilo y calidad. Toca una imagen para verla más grande.", "Hi NorthStar Digital,": "Hola NorthStar Digital,", "I'd like to request:": "Me gustaría solicitar:", "Details:": "Detalles:", "NorthStar Digital Design Request": "Solicitud de diseño para NorthStar Digital", "I'd like to start a design project.": "Me gustaría iniciar un proyecto de diseño.", "Service:": "Servicio:", "BZ$15 / $20 / $25": "BZ$15 / $20 / $25", "Scannable QR codes linked to the place you choose: your Instagram, a menu, a payment link, a website or a contact card. Formatted for clean printing or digital sharing. Pick the tier that fits.": "Códigos QR escaneables que llevan al lugar que elijas: tu Instagram, un menú, un enlace de pago, un sitio web o una tarjeta de contacto. Con formato para imprimir limpio o compartir en digital. Elige el nivel que más te convenga.", "Starter QR card": "Tarjeta QR Starter", "BZ$15": "BZ$15", "A single QR card layout in basic black and white. Clean, simple and quick to scan.": "Un diseño de tarjeta QR sencillo en blanco y negro. Limpio, simple y rápido de escanear.", "Plus QR card": "Tarjeta QR Plus", "BZ$20": "BZ$20", "A QR code with your logo in the middle, on a custom card design in your colors.": "Un código QR con tu logo en el centro, en una tarjeta personalizada con tus colores.", "Suite QR set": "Conjunto QR Suite", "BZ$25": "BZ$25", "A matching multi-format set, such as a digital card plus printable sheet variants. Delivered as decorated PNG and PDF files with your QR code included, ready to print.": "Un conjunto a juego en varios formatos, como una tarjeta digital más versiones imprimibles. Se entrega en archivos PNG y PDF decorados con tu código QR incluido, listos para imprimir.", "BZ$15 per 2 pages, +BZ$5 per extra page": "BZ$15 por 2 páginas, +BZ$5 por página extra", "Your rough notes, outlines or text drafts turned into organized, readable documents, exported as clean PDFs. Tables and graphs are welcome.": "Tus notas, esquemas o borradores convertidos en documentos organizados y fáciles de leer, exportados como PDF limpios. Las tablas y gráficas son bienvenidas.", "Document Creation": "Creación de documentos", "BZ$15 per 2 pages (+BZ$5 for each extra page)": "BZ$15 por 2 páginas (+BZ$5 por cada página extra)", "Handwritten notes turned into a one-page report with clear headings, a trend chart and a metrics table, exported as a clean PDF.": "Notas escritas a mano convertidas en un informe de una página con títulos claros, una gráfica de tendencia y una tabla de métricas, exportado como PDF limpio.", "The original handwritten notes": "Las notas originales escritas a mano", "Open the sample PDF": "Abrir el PDF de muestra", "BZ$15 per 10 photos": "BZ$15 por cada 10 fotos", "Background removal and PNG cutouts so your items look consistent across catalogs, stories and listings. Pricing is grouped in sets of 10 photos: BZ$15 for 1–10, BZ$30 for 11–20, BZ$45 for 21–30, and so on. Any partial set is rounded up to the next 10.": "Eliminación de fondo y recortes PNG para que tus artículos se vean uniformes en catálogos, historias y publicaciones. El precio se calcula por grupos de 10 fotos: BZ$15 por 1–10, BZ$30 por 11–20, BZ$45 por 21–30, y así sucesivamente. Un grupo incompleto se redondea al siguiente de 10.", "Background removal and PNG cutout": "Eliminación de fondo y recorte PNG", "The background is removed and the edges are cleaned up, leaving a crisp transparent PNG that drops into any catalog, story or price sheet. Pricing is rounded up to the next set of 10 photos.": "Se elimina el fondo y se limpian los bordes, dejando un PNG transparente y nítido que encaja en cualquier catálogo, historia o lista de precios. El precio se redondea al siguiente grupo de 10 fotos.", "The original photo": "La foto original", "Promotional graphics for social posts and stories, paired with structured service or menu price sheets. Clear typography, a call to action such as your Instagram handle, and sizing made for quick sharing.": "Gráficos promocionales para publicaciones e historias, junto con listas de precios de servicios o menús bien organizadas. Tipografía clara, una llamada a la acción como tu usuario de Instagram y tamaños pensados para compartir rápido.", "Promo flyer": "Volante promocional", "A bold digital flyer for social media, featuring a clear offer and eye-catching visuals, ready to share online.": "Un volante digital llamativo para redes sociales, con una oferta clara y elementos visuales atractivos, listo para compartir en línea.", "Menu price list": "Lista de precios de menú", "A tidy, story-sized price list with items grouped by category, so customers find what they want at a glance.": "Una lista de precios ordenada, del tamaño de una historia, con los productos agrupados por categoría para que los clientes encuentren lo que buscan de un vistazo.", "Shareable event invitations and recognition or award certificates, formatted for digital sending or for home and print shops. Delivered as export-ready image or PDF files.": "Invitaciones para eventos y certificados de reconocimiento o premio, con formato para enviar en digital o imprimir en casa o en una imprenta. Se entregan como imágenes o archivos PDF listos para exportar.", "Birthday invitation": "Invitación de cumpleaños", "A shareable invitation with a photo, the date and time, and the location, designed to send straight to your guests.": "Una invitación para compartir con foto, fecha, hora y lugar, diseñada para enviar directamente a tus invitados.", "Recognition certificate": "Certificado de reconocimiento", "A certificate with a cohesive border, an award seal and signature lines, ready for digital sending or printing.": "Un certificado con borde uniforme, sello de premio y líneas de firma, listo para enviar en digital o imprimir."};
+      var lang = "en";
+      try {
+        var saved = localStorage.getItem("lang");
+        if (saved === "es" || saved === "en") lang = saved;
+        else if (((navigator.languages && navigator.languages[0]) || navigator.language || "").toLowerCase().indexOf("es") === 0) lang = "es";
+      } catch (e) {}
+      window.t = function (s) { return lang === "es" && Object.prototype.hasOwnProperty.call(ES, s) ? ES[s] : s; };
+      var textOrig = new WeakMap(), attrOrig = new WeakMap(), ATTRS = ["alt", "aria-label", "title"];
+      var titleOrig = document.title, descEl = document.querySelector('meta[name="description"]'), descOrig = descEl ? descEl.content : "";
+      function norm(s) { return s.replace(/\s+/g, " ").trim(); }
+      function translateTree(root) {
+        var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), n, list = [];
+        while ((n = w.nextNode())) {
+          var p = n.parentElement; if (!p || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(p.tagName) || !n.nodeValue.trim()) continue;
+          list.push(n);
+        }
+        list.forEach(function (node) {
+          if (lang === "es") {
+            var orig = textOrig.has(node) ? textOrig.get(node) : node.nodeValue, key = norm(orig);
+            if (Object.prototype.hasOwnProperty.call(ES, key)) {
+              textOrig.set(node, orig);
+              node.nodeValue = orig.match(/^\s*/)[0] + ES[key] + orig.match(/\s*$/)[0];
+            }
+          } else if (textOrig.has(node)) { node.nodeValue = textOrig.get(node); textOrig.delete(node); }
+        });
+        root.querySelectorAll("[alt],[aria-label],[title]").forEach(function (el) {
+          ATTRS.forEach(function (a) {
+            var v = el.getAttribute(a); if (v === null) return;
+            var store = attrOrig.get(el) || {};
+            if (lang === "es") {
+              var o = Object.prototype.hasOwnProperty.call(store, a) ? store[a] : v, k = norm(o);
+              if (Object.prototype.hasOwnProperty.call(ES, k)) { store[a] = o; attrOrig.set(el, store); el.setAttribute(a, ES[k]); }
+            } else if (Object.prototype.hasOwnProperty.call(store, a)) { el.setAttribute(a, store[a]); delete store[a]; }
+          });
+        });
+      }
+      function updateMailLinks() {
+        document.querySelectorAll("a").forEach(function (a) {
+          var h = a.getAttribute("href") || "";
+          if (a.closest("#svc") || !(h.indexOf("mail.google.com/mail/") > -1 || h.indexOf("googlegmail://") === 0)) return;
+          try {
+            var u = new URL(h);
+            if (!(u.searchParams.get("su") || u.searchParams.get("subject"))) return;
+            a.href = gmailComposeUrl(MAIL, t("NorthStar Digital Design Request"),
+              t("Hi NorthStar Digital,") + "\n\n" + t("I'd like to start a design project.") + "\n\n" + t("Service:") + " \n" + t("Details:") + " ");
+          } catch (e) {}
+        });
+      }
+      function setLang(l, save) {
+        lang = l;
+        document.documentElement.lang = l;
+        translateTree(document.body);
+        document.title = l === "es" && ES[titleOrig] ? ES[titleOrig] : titleOrig;
+        if (descEl) descEl.content = l === "es" && ES[descOrig] ? ES[descOrig] : descOrig;
+        updateMailLinks();
+        document.querySelectorAll(".lang-toggle button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === l)); });
+        if (save) { try { localStorage.setItem("lang", l); } catch (e) {} }
+      }
+      document.querySelectorAll(".lang-toggle button").forEach(function (b) {
+        b.addEventListener("click", function () { var l = b.getAttribute("data-lang"); if (l !== lang) setLang(l, true); });
+      });
+      setLang(lang, false);
     })();
   </script>
 <a class="btn-ig mobile-book" href="https://ig.me/m/northstardigital.bz" aria-label="Start a project on Instagram">Start on Instagram</a>
