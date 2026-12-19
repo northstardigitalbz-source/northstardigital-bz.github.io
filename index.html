@@ -387,6 +387,35 @@
       }
     }
 
+  
+    /* Keep the DigiWallet area clean so its white-backed logo sits naturally */
+    .pay {
+      background: #fff;
+      border: 1px solid rgba(255,255,255,.95);
+      box-shadow: 0 14px 36px rgba(0,0,0,.14);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+
+    /* Gentle expand/fade for Q&A answers */
+    .faq-item p {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      padding: 0;
+      transform: translateY(-4px);
+      transition: max-height .32s ease, opacity .24s ease, padding .32s ease, transform .32s ease;
+    }
+    .faq-item[open] p {
+      max-height: 18rem;
+      opacity: 1;
+      padding: 0 0 1.2rem;
+      transform: translateY(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .faq-item p { transition: none; transform: none; }
+    }
+
   </style>
 </head>
 <body>
