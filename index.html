@@ -926,6 +926,9 @@ main#main-content {
     .thumb { position: relative; overflow: hidden; aspect-ratio: 4 / 3; }
     .thumb img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; object-position: top; }
     .thumb img.fit { object-fit: contain; object-position: center; background: #fff; }
+  
+    /* --- round 4: shorter copy --- */
+    #about .about-grid { grid-template-columns: minmax(0, 760px); }
   </style>
 </head>
 <body>
@@ -965,7 +968,7 @@ main#main-content {
         <img src="sample-invites-1.jpg" alt="Sample birthday party invitation" width="1064" height="1500" loading="lazy" decoding="async">
         <img src="sample-flyers-2.jpg" alt="Sample restaurant food price list" width="900" height="1600" loading="lazy" decoding="async">
       </div>
-      <p class="hero-samples-cap">A few of our designs. Tap a service below to see more samples.</p>
+      <p class="hero-samples-cap">Our own sample designs. Tap a service below to see more.</p>
     </div>
   </header>
 
@@ -1044,33 +1047,29 @@ main#main-content {
       <div class="container">
         <div class="sec-head">
           <h2>From idea to finished design</h2>
-          <p class="sec-sub">We handle the design work so you can spend more time running your business, serving customers, or enjoying your day.</p>
+          <p class="sec-sub">Four steps. Most designs are ready in 1 to 2 days.</p>
         </div>
         <ol class="steps">
-          <li><h3>Share your design idea</h3><p>Message us on Instagram or Gmail. Tell us which service you want, what the design is for, and any important details, text, colours or style ideas.</p></li>
-          <li><h3>Confirm the project</h3><p>We’ll discuss your requirements, confirm the price and agree on the expected delivery timeframe before work begins.</p></li>
-          <li><h3>Review the design</h3><p>We create your design and share it for you to review. Let us know if anything needs adjusting.</p></li>
-          <li><h3>Pay and receive</h3><p>Once the design is approved, complete payment through DigiWallet. We’ll then provide your finished, ready-to-use files.</p></li>
+          <li><h3>Message us</h3><p>Tell us the service, what it is for, and any text, colours or style ideas.</p></li>
+          <li><h3>Agree on price and date</h3><p>We confirm the price and delivery date before we start.</p></li>
+          <li><h3>Review your design</h3><p>Up to 3 rounds of changes are included.</p></li>
+          <li><h3>Pay and get your files</h3><p>Pay through DigiWallet once you approve. You receive PNG and PDF files.</p></li>
         </ol>
         <p class="steps-note"><strong>All sales are final.</strong> Check your design carefully before you pay. Refunds are not available.</p>
-        <p class="availability">Available: 2:30 PM – 9:30 PM (Belize time)</p>
       </div>
     </section>
     <section class="section faq-band" id="faq">
       <div class="container">
         <div class="sec-head">
           <h2>Questions? We have answers.</h2>
-          <p class="sec-sub">Helpful details before starting your design project.</p>
+          <p class="sec-sub">Quick answers before you message us.</p>
         </div>
         <div class="faq-list">
-          <details class="faq-item"><summary>How long will my design take?</summary><p>Turnaround depends on the type and details of your project. We will discuss the expected timeframe with you and confirm it before any work begins.</p></details>
-          <details class="faq-item"><summary>Can I ask for changes?</summary><p>Yes. You will have a chance to review the design and discuss any adjustments before it is finalized. The details of the project and any requested changes will be agreed on during the process.</p></details>
-          <details class="faq-item"><summary>What files will I receive?</summary><p>You will receive the finished digital design files. The exact file type or format depends on the service and what you need, so we will confirm the deliverables before starting.</p></details>
-          <details class="faq-item"><summary>Do I need to provide my own text, photos, or logo?</summary><p>If your project needs specific wording, photos, a logo, or other materials, please have them ready to share through Instagram or Gmail. We do not have a file-upload form on the website.</p></details>
-          <details class="faq-item"><summary>When do I pay?</summary><p>We confirm the project details, price, and timeframe first. After you review and approve the design, payment is made through DigiWallet before the finished files are delivered.</p></details>
-          <details class="faq-item"><summary>What payment method do you accept?</summary><p>At this time, NorthStar Digital accepts DigiWallet payments only.</p></details>
-          <details class="faq-item"><summary>Are the designs in the portfolio previous client projects?</summary><p>The portfolio displays design samples created by NorthStar Digital to show the style and type of work available. They are examples of our own work, not customer testimonials.</p></details>
-          <details class="faq-item"><summary>Who can place an order?</summary><p>NorthStar Digital creates custom designs for local individuals, creators, and businesses in Belize. If you have an idea or a project in mind, message us and we can discuss it.</p></details>
+          <details class="faq-item"><summary>How long will my design take?</summary><p>Most designs are ready in 1 to 2 days. We confirm the exact date with you before we start.</p></details>
+          <details class="faq-item"><summary>Can I ask for changes?</summary><p>Yes. Up to 3 rounds of changes are included.</p></details>
+          <details class="faq-item"><summary>What files will I receive?</summary><p>PNG and PDF files. If you want to edit the design yourself, we can give you an editable Canva link for BZ$15 extra.</p></details>
+          <details class="faq-item"><summary>What should I send you?</summary><p>Any text, photos or logo you want used. Send them on Instagram or Gmail, as there is no upload form on this site.</p></details>
+          <details class="faq-item"><summary>How do I pay?</summary><p>After you approve the design, pay through DigiWallet, the only method we accept. Then we send your files.</p></details>
         </div>
       </div>
     </section>
@@ -1079,11 +1078,9 @@ main#main-content {
       <div class="container">
         <div class="sec-head">
           <h2>About NorthStar Digital</h2>
-          <p class="sec-sub">Thoughtful custom design that gives you more time for what matters.</p>
         </div>
         <div class="about-grid">
-          <article class="about-card"><h3>Designed around your time</h3><p>NorthStar Digital specializes in custom design for local people, creators and businesses. We know your time is valuable. Instead of spending hours putting materials together, you can share your needs with us while we work on creating a polished project for you.</p></article>
-          <article class="about-card"><h3>A small, student-led studio</h3><p>NorthStar Digital is run by a young student with a focus on learning, creativity and helping the local community. We aim to make useful, attractive design services accessible to people and businesses in Belize.</p><p class="availability">Working hours: 2:30 PM – 9:30 PM (Belize time)</p></article>
+          <article class="about-card"><h3>A student-led studio in Belmopan</h3><p>NorthStar Digital is run by a young Belizean student. We design QR cards, PDFs, flyers, invites and certificates for individuals, creators and small businesses in Belize, with flat prices and quick turnaround.</p></article>
         </div>
       </div>
     </section>
@@ -1096,7 +1093,7 @@ main#main-content {
               <img class="brand-logo" src="northstar-logo-dark.png" alt="NorthStar Digital" width="900" height="343" />
             </div>
             <h2>Have a design project in mind?</h2>
-            <p>Send us a message on Instagram at <strong>@northstardigital.bz</strong> for the fastest reply. No Instagram? The Gmail button opens a ready-to-send message to <strong>northstardigital.bz@gmail.com</strong>.</p>
+            <p>Message <strong>@northstardigital.bz</strong> on Instagram for the fastest reply, or email <strong>northstardigital.bz@gmail.com</strong>. We reply 2:30 PM to 9:30 PM, Belize time.</p>
             <div class="hub-buttons">
               <a class="btn-ig" href="https://www.instagram.com/northstardigital.bz/" target="_blank" rel="noopener noreferrer">Message on Instagram</a>
               <a class="btn-mail" href="https://mail.google.com/mail/?view=cm&fs=1&to=northstardigital.bz@gmail.com&su=NorthStar%20Digital%20Design%20Request&body=Hi%20NorthStar%20Digital%2C%0A%0AI%27d%20like%20to%20start%20a%20design%20project.%0A%0AService%3A%20%0ADetails%3A%20" target="_blank" rel="noopener noreferrer">Email NorthStar</a>
